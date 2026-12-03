@@ -1,0 +1,67 @@
+/** Page projet Infra self-host. Dépôt public : aucune IP, aucun nom d'hôte, aucun port. */
+export const infraPage = {
+	title: 'Infra self-host',
+	heading: 'Infra self-host : NAS + VPS, le serveur qui fait tourner ce site',
+	line: 'Suivez une requête, du navigateur jusqu’à la maison.',
+	back: 'Tous les projets',
+	contact: 'Contact',
+	faces: { label: 'Vue affichée', demo: 'Démo', sheet: 'Fiche' },
+	scene: {
+		label: 'Plan de l’infrastructure',
+		hello: 'Suis-moi !',
+		pause: 'Mettre en pause',
+		play: 'Lire'
+	},
+	plan: {
+		intro: '[ explorer le réseau ]',
+		hint: 'clique sur un module pour voir ses détails',
+		detail: '[ détail ]',
+		facts: [
+			['rôle', 'seul, de la conception à la production'],
+			['matériel', 'VPS OVH (Debian) + NAS Synology']
+		],
+		code: 'code',
+		codeLink: 'github/Rev0li'
+	},
+	end: { question: 'Envie d’en parler ?', others: 'Autre projet', kata: 'Kata.io', cta: 'Me contacter' }
+} as const;
+
+export type Step = {
+	name: string;
+	sub: string;
+	text: string;
+	/** Position de l'avion, puis de l'étiquette, dans un plan de 1200 × 500. */
+	plane: readonly [number, number];
+	pin: readonly [number, number];
+};
+
+export const steps: readonly Step[] = [
+	{ name: 'Visiteur', sub: 'toi, sur Internet', text: 'Tu tapes l’adresse du site. Ta demande part sur Internet et ne connaît qu’une adresse : celle de l’avant-poste.', plane: [225, 345], pin: [170, 408] },
+	{ name: 'Pare-feu', sub: 'VPS OVH', text: 'Seul le strict nécessaire est ouvert. Tout le reste est refusé avant même d’entrer.', plane: [338, 212], pin: [338, 306] },
+	{ name: 'Caddy', sub: 'reverse proxy', text: 'L’accueil chiffre la connexion, puis t’oriente vers le bon service.', plane: [455, 150], pin: [455, 230] },
+	{ name: 'rev0auth', sub: 'authentification', text: 'Pour un service réservé aux membres, il faut montrer son badge : es-tu connecté, et as-tu le droit d’entrer ?', plane: [558, 222], pin: [558, 287] },
+	{ name: 'Tailscale', sub: 'le tunnel secret', text: 'L’avant-poste rejoint la maison par un tunnel chiffré, et n’y atteint que les services prévus.', plane: [700, 422], pin: [700, 440] },
+	{ name: 'NAS', sub: 'une pièce par appli', text: 'La maison n’a aucune porte sur la rue. Chaque appli vit dans sa propre pièce, isolée des autres.', plane: [950, 180], pin: [950, 322] },
+	{ name: 'Services', sub: 'musique, fichiers, films', text: 'Ta demande arrive enfin au service, qui te répond par le même chemin.', plane: [1060, 215], pin: [1062, 322] }
+];
+
+export type Zone = 'net' | 'vps' | 'link' | 'home';
+export type Module = { zone: Zone; tag: string; name: string; role: string; rows: readonly (readonly [string, string])[] };
+
+export const zones: readonly { id: Zone; name?: string; note?: string }[] = [
+	{ id: 'net', name: 'Internet', note: 'public' },
+	{ id: 'vps', name: 'VPS OVH', note: 'la seule entrée' },
+	{ id: 'link' },
+	{ id: 'home', name: 'Maison', note: 'privé · aucune porte' }
+];
+
+export const modules: readonly Module[] = [
+	{ zone: 'net', tag: 'client', name: 'Visiteur', role: 'navigateur, HTTPS vers le VPS', rows: [['protocole', 'HTTPS'], ['connaît', 'une seule adresse : celle du VPS'], ['accès direct à la maison', 'aucun']] },
+	{ zone: 'vps', tag: 'debian', name: 'Pare-feu', role: 'filtrage réseau du VPS', rows: [['système', 'Debian, mises à jour de sécurité automatiques'], ['ouvert', 'le strict minimum'], ['par défaut', 'tout le reste est refusé']] },
+	{ zone: 'vps', tag: 'reverse proxy', name: 'Caddy', role: 'point d’entrée web, TLS automatique', rows: [['rôle', 'aiguille chaque requête vers le bon service'], ['TLS', 'certificats HTTPS automatiques'], ['service réservé', 'demande d’abord l’accord de rev0auth']] },
+	{ zone: 'vps', tag: 'portail', name: 'rev0auth', role: 'la porte des membres', rows: [['vérifie', 'la session et les droits'], ['sans session', 'renvoi vers la page de connexion'], ['console admin', 'réseau privé + clé physique']] },
+	{ zone: 'link', tag: 'wireguard', name: 'Tailscale', role: 'tunnel chiffré', rows: [['protocole', 'WireGuard, chiffré de bout en bout'], ['le VPS', 'n’atteint que les services prévus'], ['côté maison', 'aucun port ouvert sur Internet']] },
+	{ zone: 'home', tag: 'synology', name: 'NAS', role: 'Docker, une pièce par appli', rows: [['matériel', 'NAS Synology'], ['isolation', 'conteneurs Docker séparés par appli'], ['accès direct depuis Internet', 'aucun']] },
+	{ zone: 'home', tag: 'docker', name: 'Services', role: 'musique, fichiers, films', rows: [['applis', 'SongSurf, Seafile, Jellyfin, CouchDB, ce portfolio'], ['depuis Internet', 'toujours par le VPS et le tunnel'], ['SongSurf', 'réservé aux membres de rev0auth']] },
+	{ zone: 'home', tag: 'script', name: 'Sauvegardes', role: 'scripts maison, planifiés', rows: [['secrets', 'chaque nuit, copiés à deux endroits'], ['notes', 'chaque jour'], ['restauration', 'testée pour les secrets']] }
+];

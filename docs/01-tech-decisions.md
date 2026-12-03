@@ -165,3 +165,12 @@ décision écrite ici sans ajouter une nouvelle entrée qui la remplace.
 - **Conséquences :** la progression dans l'iframe est séparée de celle du site
   direct (stockage isolé par les navigateurs). Le classement reste affiché tel
   quel (choix assumé).
+
+## ADR-012 — Page Infra : démo simulée et fiche
+- **Contexte :** la planche « Projet Infra » prévoit deux vues ; le lien de la Home menait à une 404.
+- **Décision (2026-12-03) :** page `/projets/infra` avec une démo animée (dessins en WebP, sans
+  bibliothèque) et une fiche cliquable. La démo n'appelle aucun service. Lecture automatique avec
+  bouton pause, arrêtée si le visiteur préfère moins d'animations. Sous 1100 px, la scène défile
+  toute seule vers l'étape en cours et le texte passe dessous.
+- **Pourquoi :** montrer le trajet sans exposer l'infra. Un test refuse IP, ports et noms internes.
+- **Conséquences :** les textes sont à relire quand l'infra change.
