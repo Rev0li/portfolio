@@ -8,6 +8,13 @@ describe('contenu de la page Infra', () => {
 		expect(all).not.toMatch(/:\d{2,5}\b/);
 		expect(all).not.toMatch(/duckdns|\.ts\.net/i);
 	});
+	it('donne à chaque module un texte simple de 2 ou 3 phrases', () => {
+		for (const m of modules) {
+			const n = m.plain.split(/[.!?](\s|$)/).filter((s) => s.trim().length > 1).length;
+			expect(n, m.name).toBeGreaterThanOrEqual(2);
+			expect(n, m.name).toBeLessThanOrEqual(3);
+		}
+	});
 	it('a au moins un module par zone', () => {
 		for (const z of zones) expect(modules.some((m) => m.zone === z.id)).toBe(true);
 	});
