@@ -3,21 +3,49 @@
 	import { site } from '$lib/site';
 
 	const t = infraPage.plan;
+	/* PC : panneau de détail à côté du plan. ≤ 1100 px : accordéon, le module touché se déplie sous lui. */
+	const NARROW = '(max-width: 1100px)';
 	let picked = $state(2);
+	let open = $state(-1);
+	let narrow = $state(false);
 	const current = $derived(modules[picked]);
+
+	$effect(() => {
+		const mq = matchMedia(NARROW);
+		const sync = () => (narrow = mq.matches);
+		sync();
+		mq.addEventListener('change', sync);
+		return () => mq.removeEventListener('change', sync);
+	});
+
+	function pick(i: number) {
+		picked = i;
+		open = open === i ? -1 : i;
+	}
 </script>
 
 <section class="bp" aria-label={infraPage.faces.sheet}>
-	<p class="intro"><span class="rv-label rv-muted">{t.intro}</span> <span class="rv-muted">{t.hint}</span></p>
+	<p class="intro"><span class="rv-label rv-muted">{t.intro}</span> <span class="rv-muted">{narrow ? t.hintTouch : t.hint}</span></p>
 	<div class="grid">
 		{#each zones as z (z.id)}
 			<div class="zone {z.id}" role="group" aria-label={z.name}>
 				{#if z.name}<span class="zh"><b>{z.name}</b>{z.note}</span>{/if}
 				{#each modules as m, i (m.name)}
 					{#if m.zone === z.id}
-						<button type="button" class="m" aria-pressed={i === picked} onclick={() => (picked = i)}>
+						<button
+							type="button"
+							class="m"
+							aria-pressed={narrow ? undefined : i === picked}
+							aria-expanded={narrow ? open === i : undefined}
+							aria-controls={narrow ? `infra-m-${i}` : undefined}
+							onclick={() => pick(i)}
+						>
 							<span class="tag rv-mono">{m.tag}</span><b>{m.name}</b><span class="role rv-muted">{m.role}</span>
+							<span class="chev" aria-hidden="true">▾</span>
 						</button>
+						<div class="acc" id="infra-m-{i}" class:on={open === i} inert={open !== i}>
+							<div><p>{m.plain}</p></div>
+						</div>
 					{/if}
 				{/each}
 			</div>
@@ -25,7 +53,7 @@
 		<aside class="det" aria-live="polite">
 			<span class="rv-label rv-muted">{t.detail} {current.tag}</span>
 			<h2>{current.name}</h2>
-			<p class="rv-muted">{current.role}</p>
+			<p class="rv-muted">{current.plain}</p>
 			<dl>
 				{#each current.rows as [k, v] (k)}
 					<div><dt class="rv-label rv-muted">{k}</dt><dd>{v}</dd></div>
@@ -69,7 +97,8 @@
 		border-color: var(--rv-turq-ink); background: color-mix(in oklab, var(--rv-turq) 12%, var(--rv-surface));
 		box-shadow: 0 0 0 3px color-mix(in oklab, var(--rv-turq) 28%, transparent);
 	}
-	.zone.vps .m:not(:last-child)::after { content: ''; position: absolute; left: 24px; bottom: -19px; width: 1px; height: 18px; background: var(--rv-ink); }
+	.chev, .acc { display: none; }
+	.zone.vps .m:not(:nth-last-child(2))::after { content: ''; position: absolute; left: 24px; bottom: -19px; width: 1px; height: 18px; background: var(--rv-ink); }
 	.m b { font-size: 15px; }
 	.tag { font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--rv-turq-ink); }
 	.role { font-size: 12.5px; line-height: 1.35; }
@@ -85,8 +114,23 @@
 		.grid { grid-template-columns: 1fr; gap: 20px; }
 		.zone.link { align-self: stretch; align-items: center; }
 		.zone.link::before { left: 50%; right: auto; top: -20px; bottom: -20px; border-top: 0; border-left: 2px dashed var(--rv-turq-ink); }
-		/* Le détail reste visible pendant qu'on touche les modules */
-		.det { position: sticky; bottom: 12px; z-index: 2; }
+		/* Accordéon : le détail se déplie sous le module touché, sans rien cacher */
+		.det { display: none; }
+		.m { width: 100%; padding-right: 44px; }
+		.zone.link .m { padding-left: 44px; }
+		.chev { display: block; position: absolute; right: 16px; top: 50%; translate: 0 -50%; font-size: 16px; transition: rotate .25s ease; }
+		.m[aria-expanded='true'] { border-color: var(--rv-turq-ink); border-radius: var(--rv-radius-sm) var(--rv-radius-sm) 0 0; background: color-mix(in oklab, var(--rv-turq) 12%, var(--rv-surface)); }
+		.m[aria-expanded='true'] .chev { rotate: 180deg; }
+		.m[aria-expanded='true']::after { display: none; }
+		/* Fermé : hauteur 0 et marge qui annule l'écart de la zone */
+		.acc { display: grid; grid-template-rows: 0fr; margin-top: -18px; transition: grid-template-rows .25s ease; }
+		.acc.on { grid-template-rows: 1fr; }
+		.acc > div { overflow: hidden; }
+		.acc p {
+			position: relative; z-index: 1; margin: 0; padding: 12px 16px; font-size: 15px; line-height: 1.5;
+			border: var(--rv-line-w) solid var(--rv-turq-ink); border-top: 0; border-radius: 0 0 var(--rv-radius-sm) var(--rv-radius-sm);
+			background: var(--rv-surface);
+		}
 	}
-	@media (max-width: 760px) { dl div { padding: 5px 0; } .det { gap: 2px; padding: 12px 14px; } .det p { display: none; } }
+	@media (prefers-reduced-motion: reduce) { .chev, .acc { transition: none; } }
 </style>

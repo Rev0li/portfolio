@@ -15,6 +15,7 @@ export const infraPage = {
 	plan: {
 		intro: '[ explorer le réseau ]',
 		hint: 'clique sur un module pour voir ses détails',
+		hintTouch: 'touche un module pour le déplier',
 		detail: '[ détail ]',
 		facts: [
 			['rôle', 'seul, de la conception à la production'],
@@ -46,7 +47,15 @@ export const steps: readonly Step[] = [
 ];
 
 export type Zone = 'net' | 'vps' | 'link' | 'home';
-export type Module = { zone: Zone; tag: string; name: string; role: string; rows: readonly (readonly [string, string])[] };
+export type Module = {
+	zone: Zone;
+	tag: string;
+	name: string;
+	role: string;
+	/** 2 ou 3 phrases sans jargon : seul détail affiché en accordéon (≤ 1100 px). */
+	plain: string;
+	rows: readonly (readonly [string, string])[];
+};
 
 export const zones: readonly { id: Zone; name?: string; note?: string }[] = [
 	{ id: 'net', name: 'Internet', note: 'public' },
@@ -56,12 +65,12 @@ export const zones: readonly { id: Zone; name?: string; note?: string }[] = [
 ];
 
 export const modules: readonly Module[] = [
-	{ zone: 'net', tag: 'client', name: 'Visiteur', role: 'navigateur, HTTPS vers le VPS', rows: [['protocole', 'HTTPS'], ['connaît', 'une seule adresse : celle du VPS'], ['accès direct à la maison', 'aucun']] },
-	{ zone: 'vps', tag: 'debian', name: 'Pare-feu', role: 'filtrage réseau du VPS', rows: [['système', 'Debian, mises à jour de sécurité automatiques'], ['ouvert', 'le strict minimum'], ['par défaut', 'tout le reste est refusé']] },
-	{ zone: 'vps', tag: 'reverse proxy', name: 'Caddy', role: 'point d’entrée web, TLS automatique', rows: [['rôle', 'aiguille chaque requête vers le bon service'], ['TLS', 'certificats HTTPS automatiques'], ['service réservé', 'demande d’abord l’accord de rev0auth']] },
-	{ zone: 'vps', tag: 'portail', name: 'rev0auth', role: 'la porte des membres', rows: [['vérifie', 'la session et les droits'], ['sans session', 'renvoi vers la page de connexion'], ['console admin', 'réseau privé + clé physique']] },
-	{ zone: 'link', tag: 'wireguard', name: 'Tailscale', role: 'tunnel chiffré', rows: [['protocole', 'WireGuard, chiffré de bout en bout'], ['le VPS', 'n’atteint que les services prévus'], ['côté maison', 'aucun port ouvert sur Internet']] },
-	{ zone: 'home', tag: 'synology', name: 'NAS', role: 'Docker, une pièce par appli', rows: [['matériel', 'NAS Synology'], ['isolation', 'conteneurs Docker séparés par appli'], ['accès direct depuis Internet', 'aucun']] },
-	{ zone: 'home', tag: 'docker', name: 'Services', role: 'musique, fichiers, films', rows: [['applis', 'SongSurf, Seafile, Jellyfin, CouchDB, ce portfolio'], ['depuis Internet', 'toujours par le VPS et le tunnel'], ['SongSurf', 'réservé aux membres de rev0auth']] },
-	{ zone: 'home', tag: 'script', name: 'Sauvegardes', role: 'scripts maison, planifiés', rows: [['secrets', 'chaque nuit, copiés à deux endroits'], ['notes', 'chaque jour'], ['restauration', 'testée pour les secrets']] }
+	{ zone: 'net', tag: 'client', name: 'Visiteur', role: 'navigateur, HTTPS vers le VPS', plain: 'C’est toi. Ton navigateur ne connaît qu’une seule adresse : celle du VPS. Il n’a aucun accès direct à la maison.', rows: [['protocole', 'HTTPS'], ['connaît', 'une seule adresse : celle du VPS'], ['accès direct à la maison', 'aucun']] },
+	{ zone: 'vps', tag: 'debian', name: 'Pare-feu', role: 'filtrage réseau du VPS', plain: 'Le gardien du VPS. Il ne laisse passer que le strict minimum et refuse tout le reste. Le système installe tout seul ses mises à jour de sécurité.', rows: [['système', 'Debian, mises à jour de sécurité automatiques'], ['ouvert', 'le strict minimum'], ['par défaut', 'tout le reste est refusé']] },
+	{ zone: 'vps', tag: 'reverse proxy', name: 'Caddy', role: 'point d’entrée web, TLS automatique', plain: 'Il reçoit toutes les visites et envoie chacune vers la bonne appli. Il pose tout seul le cadenas HTTPS. Pour un service réservé, il demande d’abord l’accord de rev0auth.', rows: [['rôle', 'aiguille chaque requête vers le bon service'], ['TLS', 'certificats HTTPS automatiques'], ['service réservé', 'demande d’abord l’accord de rev0auth']] },
+	{ zone: 'vps', tag: 'portail', name: 'rev0auth', role: 'la porte des membres', plain: 'Le videur des membres. Il vérifie que tu es connecté et que tu as le droit d’entrer, sinon il te renvoie vers la connexion. La console admin demande en plus le réseau privé et une clé physique.', rows: [['vérifie', 'la session et les droits'], ['sans session', 'renvoi vers la page de connexion'], ['console admin', 'réseau privé + clé physique']] },
+	{ zone: 'link', tag: 'wireguard', name: 'Tailscale', role: 'tunnel chiffré', plain: 'Un tunnel chiffré entre le VPS et la maison. Le VPS n’y atteint que les services prévus. Côté maison, aucune porte n’est ouverte sur Internet.', rows: [['protocole', 'WireGuard, chiffré de bout en bout'], ['le VPS', 'n’atteint que les services prévus'], ['côté maison', 'aucun port ouvert sur Internet']] },
+	{ zone: 'home', tag: 'synology', name: 'NAS', role: 'Docker, une pièce par appli', plain: 'Le serveur de la maison, un NAS Synology. Chaque appli vit dans son propre conteneur Docker, isolée des autres. Personne ne l’atteint directement depuis Internet.', rows: [['matériel', 'NAS Synology'], ['isolation', 'conteneurs Docker séparés par appli'], ['accès direct depuis Internet', 'aucun']] },
+	{ zone: 'home', tag: 'docker', name: 'Services', role: 'musique, fichiers, films', plain: 'Les applis elles-mêmes : SongSurf, Seafile, Jellyfin, CouchDB et ce portfolio. On y arrive toujours par le VPS et le tunnel. SongSurf est réservé aux membres.', rows: [['applis', 'SongSurf, Seafile, Jellyfin, CouchDB, ce portfolio'], ['depuis Internet', 'toujours par le VPS et le tunnel'], ['SongSurf', 'réservé aux membres de rev0auth']] },
+	{ zone: 'home', tag: 'script', name: 'Sauvegardes', role: 'scripts maison, planifiés', plain: 'Des scripts maison qui tournent tout seuls. Les secrets sont copiés chaque nuit à deux endroits, les notes chaque jour. La restauration des secrets a été testée.', rows: [['secrets', 'chaque nuit, copiés à deux endroits'], ['notes', 'chaque jour'], ['restauration', 'testée pour les secrets']] }
 ];
