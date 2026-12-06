@@ -39,6 +39,7 @@
 		<a class="rv-pill gel" href="/#contact">{t.end.cta} <span aria-hidden="true">→</span></a>
 		<span class="spacer"></span>
 		<span class="rv-label rv-muted">{t.end.others}</span>
+		<a class="rv-ulink" href="/projets/cicd">{t.end.cicd}</a>
 		<a class="rv-ulink" href="/projets/kata">{t.end.kata}</a>
 	</footer>
 </main>

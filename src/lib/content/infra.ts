@@ -24,7 +24,7 @@ export const infraPage = {
 		code: 'code',
 		codeLink: 'github/Rev0li'
 	},
-	end: { question: 'Envie d’en parler ?', others: 'Autre projet', kata: 'Kata.io', cta: 'Me contacter' }
+	end: { question: 'Envie d’en parler ?', others: 'Autres projets', cicd: 'Pipeline CI/CD', kata: 'Kata.io', cta: 'Me contacter' }
 } as const;
 
 export type Step = {
