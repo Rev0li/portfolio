@@ -40,7 +40,7 @@ export const stack: readonly StackDomain[] = [
 		['GitHub Actions', 'Perso — CI de ce portfolio.', 'githubactions']
 	]],
 	['Sécurité & observabilité', [
-		['HashiCorp Vault', 'Stage — secrets injectés, jamais dans le code.', 'vault'],
+		['HashiCorp Vault', 'Stage et perso — les secrets, jamais dans le code.', 'vault'],
 		['Prometheus', 'Stage — métriques des services.', 'prometheus'],
 		['Grafana', 'Stage — tableaux de bord.', 'grafana'],
 		['Tempo', 'Stage — traces des requêtes.', 'grafana'],
@@ -72,10 +72,7 @@ export const stack: readonly StackDomain[] = [
 	['IA & automatisation', [
 		['Claude Code', 'Au quotidien, piloté par tickets et revues.', 'claude'],
 		['GitHub Copilot', 'Assistant de code dans l’éditeur.', 'githubcopilot'],
-		['Agents & skills maison', 'Perso — audit, passage de main, docs, sessions.', 'spark'],
-		['n8n', 'Perso — automatisation de workflows.', 'n8n'],
-		['i18n automatisée', 'Stage — extraction des textes en dur d’une appli Java/Angular.', 'globe'],
-		['Whisper local', 'Perso — dictée vocale 100 % locale (whisper-type).', 'openai']
+		['n8n', 'Perso — automatisation de workflows.', 'n8n']
 	]],
 	['Bas niveau & Web3', [
 		['Scripts shell', 'Perso — sauvegardes, installation, fin des commandes répétitives.', 'gnubash'],
