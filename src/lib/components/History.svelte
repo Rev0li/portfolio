@@ -35,7 +35,7 @@
 		</ol>
 	</div>
 
-	<NextQuestion href="#projets" question={history.next.question} label={history.next.label} />
+	<NextQuestion href="#contact" question={history.next.question} label={history.next.label} />
 </section>
 
 <style>
