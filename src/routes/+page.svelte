@@ -18,8 +18,8 @@
 <LiveTicker />
 <main id="top">
 	<Hero />
-	<History />
 	<Projects />
 	<Method />
+	<History />
 	<Contact />
 </main>

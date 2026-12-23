@@ -96,7 +96,7 @@
 		<div class="stack-in" class:settled><StackApp {count} /></div>
 	</div>
 
-	<a class="discover" href="#histoire">{hero.discover} <span class="rv-bob" aria-hidden="true">↓</span></a>
+	<a class="discover" href="#projets">{hero.discover} <span class="rv-bob" aria-hidden="true">↓</span></a>
 </section>
 
 <style>

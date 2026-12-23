@@ -11,7 +11,7 @@ export const hero = {
 	definition: { word: 'ingénieur', rest: ', n. : celui qui conçoit, de l’idée à la mise en production.' },
 	avatarAlt: 'Oliver en version chibi, lunettes rondes et chignon, devant son ordinateur',
 	statement: ['Un site qui marche le jour J, c’est facile.', 'Qu’il marche encore dans un an, c’est mon métier.'],
-	discover: 'Me découvrir'
+	discover: 'Voir mes projets'
 } as const;
 
 /** [nom affiché, clé d'icône, fond de tuile forcé (sinon teinte de la marque)] */
@@ -100,7 +100,7 @@ export const stackLabels = {
 export type Level = { tag: string; years: string; title: string; text: string; color: string; current?: boolean };
 
 export const history = {
-	number: '[ 01 ]',
+	number: '[ 03 ]',
 	title: ['Du coup de feu', 'au déploiement'],
 	levels: [
 		{ tag: 'LV.1', years: '2010 — 2020', title: 'Cuisinier', text: ' pendant dix ans, j’ai appris en plein coup de feu : la mise en place fait tout, un plat raté ne sort pas.', color: 'var(--rv-ocre)' },
@@ -108,7 +108,7 @@ export const history = {
 		{ tag: 'LV.3', years: '2024 — 2026', title: '42 Lyon', text: ', sans profs : apprendre des autres, se gérer seul, et relire le code d’un pair avec un œil critique mais constructif.', color: 'var(--rv-violet)' },
 		{ tag: 'LV.MAX', years: '2026 — maintenant', title: 'Aujourd’hui', text: ', les commandes sont devenues des déploiements, la mise en place un pipeline, et le plat une idée servie en production, sécurisée.', color: 'var(--rv-turq)', current: true }
 	] satisfies Level[],
-	next: { question: 'Et concrètement, ça donne quoi ?', label: '[ 02 ] Projets' }
+	next: { question: 'Un projet en tête ?', label: '[ 04 ] Contact' }
 } as const;
 
 export type ProjectPreview = 'cicd' | 'infra' | 'auth' | 'song' | 'kata';
@@ -133,7 +133,7 @@ export type Project = {
 const kataUrl = 'https://kata-io.vercel.app';
 
 export const projects = {
-	number: '[ 02 ]',
+	number: '[ 01 ]',
 	title: 'Projets',
 	sub: 'Pas de captures d’écran : survolez un projet, il se lance en version démo.',
 	subTouch: 'Pas de captures d’écran : touchez un projet, il se lance en version démo.',
@@ -160,13 +160,13 @@ export const projects = {
 		kata: 'premier à 3 éjections',
 		leadPipe: ['Git', 'Build', 'Registre', 'GitOps', 'K8s']
 	},
-	next: { question: 'Et derrière, quelle méthode ?', label: '[ 03 ] Comment je travaille' }
+	next: { question: 'Et derrière, quelle méthode ?', label: '[ 02 ] Comment je travaille' }
 } as const;
 
 export type Lane = { text: string; chips?: readonly string[] };
 
 export const method = {
-	number: '[ 03 ]',
+	number: '[ 02 ]',
 	title: 'Comment je travaille',
 	sub: 'Je conçois, je pilote, je décide.',
 	subAi: 'L’IA avance en parallèle, jamais à ma place.',
@@ -194,7 +194,7 @@ export const method = {
 			{ text: 'Le pipeline enchaîne build, tests et déploiement, sans geste manuel.', chips: ['pipeline CI/CD complet'] }
 		] satisfies Lane[]
 	},
-	next: { question: 'Un projet en tête ?', label: '[ 04 ] Contact' }
+	next: { question: 'Et d’où je viens ?', label: '[ 03 ] Mon parcours' }
 } as const;
 
 export const contact = {

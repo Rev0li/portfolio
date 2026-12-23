@@ -104,7 +104,7 @@
 		<span class="bar ai" aria-hidden="true"></span>
 	</div>
 
-	<NextQuestion href="#contact" question={method.next.question} label={method.next.label} />
+	<NextQuestion href="#histoire" question={method.next.question} label={method.next.label} />
 </section>
 
 <style>
