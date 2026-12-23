@@ -13,12 +13,12 @@ export const hero = {
 	discover: 'Voir mes projets'
 } as const;
 
-/** [nom affiché, clé d'icône, fond de tuile forcé (sinon teinte de la marque)] */
-export const peek: readonly (readonly [string, string, string?])[] = [
+/** [nom affiché, clé d'icône], par ordre d'importance */
+export const peek: readonly (readonly [string, string])[] = [
 	['Kubernetes', 'kubernetes'],
-	['Docker', 'docker'],
-	['HashiCorp Vault', 'vault', '#000000'],
-	['Claude Code', 'claude']
+	['Claude Code', 'claude'],
+	['HashiCorp Vault', 'vault'],
+	['Docker', 'docker']
 ];
 
 export type Tool = readonly [name: string, where: string, icon: string];

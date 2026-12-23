@@ -15,9 +15,11 @@
 	let heroEl: HTMLElement;
 	let stackEl: HTMLElement;
 
-	const tiles = peek.map(([name, key, tile]) => {
-		const brand = key === 'angular' ? '#DD0031' : (toolColors[key] ?? 'var(--rv-turq)');
-		return { name, icon: ico('tools', key), brand, tile: tile ?? `color-mix(in oklab, ${brand} 12%, var(--rv-surface))` };
+	// Jaune Vault : illisible sur fond clair, assombri dans ce thème
+	const vault = `light-dark(#8A7400, ${toolColors.vault})`;
+	const tiles = peek.map(([name, key]) => {
+		const brand = key === 'vault' ? vault : (toolColors[key] ?? 'var(--rv-turq)');
+		return { name, icon: ico('tools', key), brand, tile: `color-mix(in oklab, ${brand} 12%, var(--rv-surface))` };
 	});
 
 	async function toggle() {
