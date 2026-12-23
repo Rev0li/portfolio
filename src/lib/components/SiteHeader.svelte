@@ -13,9 +13,11 @@
 </header>
 
 <style>
+	/* Mêmes marges que les sections : le nom et le CV tombent à l'aplomb du contenu */
+	.rv-nav { padding: 0 var(--rv-gutter); }
 	.rv-brand { white-space: nowrap; }
 	@media (max-width: 760px) {
-		.rv-nav { padding: 0 var(--rv-gutter); gap: 8px; }
+		.rv-nav { gap: 8px; }
 		.rv-brand { font-size: 16px; }
 	}
 	/* Très petit écran : le bouton « M'écrire » est déjà en bas de page */
