@@ -7,7 +7,6 @@ export const hero = {
 	tagline: 'Samouraï des fourneaux, devenu sensei de la prod.',
 	name: 'Ingénieur\nDevOps & IA',
 	nameLabel: 'Ingénieur DevOps et IA',
-	definition: { word: 'ingénieur', rest: ', n. : celui qui conçoit, de l’idée à la mise en production.' },
 	avatarAlt: 'Portrait d’Oliver Kientzler',
 	github: 'GitHub',
 	statement: ['Un site qui marche le jour J, c’est facile.', 'Qu’il marche encore dans un an, c’est mon métier.'],

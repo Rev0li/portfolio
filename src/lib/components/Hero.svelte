@@ -48,12 +48,11 @@
 </script>
 
 <section class="rv-sec hero" aria-labelledby="h-hero" bind:this={heroEl}>
-	<p class="rv-px tagline">{hero.tagline}</p>
-
 	<div class="middle">
 		<div class="name-col">
 			<ScrambleName id="h-hero" text={hero.name} label={hero.nameLabel} />
-			<p class="def rv-mono rv-muted"><i>{hero.definition.word}</i>{hero.definition.rest}</p>
+			<p class="tagline rv-mono rv-muted">{hero.tagline}</p>
+			<a class="rv-pill big gel cta" href="#projets">{hero.discover} <span class="rv-bob" aria-hidden="true">↓</span></a>
 		</div>
 		<Window title="moi.jpg" class="moi">
 			<div class="pic">
@@ -94,8 +93,6 @@
 	>
 		<div class="stack-in" class:settled><StackApp {count} /></div>
 	</div>
-
-	<a class="discover" href="#projets">{hero.discover} <span class="rv-bob" aria-hidden="true">↓</span></a>
 </section>
 
 <style>
@@ -105,10 +102,10 @@
 		background-image: radial-gradient(var(--rv-dots) 1px, transparent 1.4px);
 		background-size: 18px 18px;
 	}
-	.tagline { margin: 0; font-size: 22px; line-height: 1.2; color: var(--rv-turq-ink); }
-	.middle { display: flex; flex-wrap: wrap; align-items: center; gap: 32px; }
-	.name-col { flex: 1 1 520px; display: flex; flex-direction: column; gap: 26px; padding-top: 48px; }
-	.def { margin: 0; font-size: 14px; letter-spacing: .02em; }
+	.middle { flex: 1; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 32px; }
+	.name-col { flex: 1 1 520px; display: flex; flex-direction: column; gap: 26px; }
+	.tagline { margin: 0; font-size: 16px; line-height: 1.5; letter-spacing: .02em; }
+	.cta { align-self: flex-start; margin-top: 8px; }
 	.middle :global(.moi) { flex: 0 0 clamp(210px, 33vh, 300px); }
 	/* Infobulle plus large que la fenêtre : décalée pour ne pas élargir la page */
 	.middle :global(.moi .rv-win-tip) { left: calc(50% - 40px); }
@@ -143,20 +140,14 @@
 	/* Une fois ouverte, la hauteur suit le contenu sans animation : changer de domaine
 	   (liste plus longue ou plus courte) ne doit pas rejouer le dépliage en coupant le bas */
 	.stack.open.settled { transition: none; }
-	.discover {
-		align-self: center; display: inline-flex; flex-direction: column; align-items: center; gap: 6px;
-		min-height: var(--rv-control-h); padding: 8px 18px; border-radius: 999px;
-		font-size: 17px; font-weight: 700; text-decoration: none;
-	}
-	.discover:hover { color: var(--rv-turq-ink); }
 	/* Mobile : tout en colonne, moi.png à droite sous le nom, 8 logos sur une ligne, stack pleine largeur */
 	@media (max-width: 760px) {
 		.hero { justify-content: flex-start; gap: 22px; padding-top: 24px; padding-bottom: 16px; }
-		.tagline { font-size: 17px; line-height: 1.25; }
-		.middle { flex-direction: column; align-items: stretch; gap: 14px; }
-		.name-col { flex: none; gap: 14px; padding-top: 0; }
-		.def { font-size: 12px; letter-spacing: .01em; line-height: 1.5; }
-		.middle :global(.moi) { flex: none; width: 228px; align-self: flex-end; margin-top: -6px; }
+		.middle { flex: none; flex-direction: column; align-items: stretch; gap: 14px; }
+		.name-col { flex: none; gap: 14px; }
+		.tagline { font-size: 14px; letter-spacing: 0; }
+		.cta { align-self: stretch; justify-content: center; margin-top: 0; }
+		.middle :global(.moi) { flex: none; width: 228px; align-self: flex-end; margin-top: 8px; }
 		.bottom { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 22px; padding-top: 20px; }
 		.statement { font-size: 22px; letter-spacing: -.02em; }
 		.tools-row { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 22px; }
@@ -168,7 +159,6 @@
 		.tile .rv-ico { --rv-ico-size: 20px; }
 		.stack-btn { width: 100%; min-width: 0; }
 		.stack { margin-top: -22px; }
-		.discover { gap: 4px; padding: 4px 18px; font-size: 16px; }
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.stack, .stack.open, .chev, .tile { transition: none; }
