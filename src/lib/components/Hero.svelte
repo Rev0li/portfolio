@@ -106,7 +106,7 @@
 	.name-col { flex: 1 1 520px; display: flex; flex-direction: column; gap: 26px; }
 	.tagline { margin: 0; font-size: 16px; line-height: 1.5; letter-spacing: .02em; }
 	.cta { align-self: flex-start; margin-top: 8px; }
-	.middle :global(.moi) { flex: 0 0 clamp(210px, 33vh, 300px); }
+	.middle :global(.moi) { flex: 0 0 clamp(210px, 42vh, 420px); }
 	/* Infobulle plus large que la fenêtre : décalée pour ne pas élargir la page */
 	.middle :global(.moi .rv-win-tip) { left: calc(50% - 40px); }
 	.pic { border-bottom: var(--rv-line-w) solid var(--rv-ink); }
@@ -140,7 +140,11 @@
 	/* Une fois ouverte, la hauteur suit le contenu sans animation : changer de domaine
 	   (liste plus longue ou plus courte) ne doit pas rejouer le dépliage en coupant le bas */
 	.stack.open.settled { transition: none; }
-	/* Mobile : tout en colonne, moi.png à droite sous le nom, 8 logos sur une ligne, stack pleine largeur */
+	/* PC : le titre grandit avec l'écran, en largeur comme en hauteur, pour remplir la place */
+	@media (min-width: 1100px) {
+		.hero { --rv-text-hero: clamp(88px, min(9vw, 16vh), 144px); }
+	}
+	/* Mobile : tout en colonne, moi.png à droite sous le nom, logos puis stack pleine largeur */
 	@media (max-width: 760px) {
 		.hero { justify-content: flex-start; gap: 22px; padding-top: 24px; padding-bottom: 16px; }
 		.middle { flex: none; flex-direction: column; align-items: stretch; gap: 14px; }
@@ -151,12 +155,8 @@
 		.bottom { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 22px; padding-top: 20px; }
 		.statement { font-size: 22px; letter-spacing: -.02em; }
 		.tools-row { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 22px; }
-		/* 8 logos sur une ligne, taille tirée de la largeur de la rangée (unités de conteneur), 52 px max.
-		   Colonnes sans retour à la ligne (nowrap) : avec flex-wrap, la rangée était écrasée et les logos
-		   débordaient sur le bouton stack (visible dès ~600 px). */
-		.peek { display: flex; flex: none; gap: 6px; container-type: inline-size; }
-		.tile { --s: min(52px, calc((100cqi - 42px) / 8)); width: var(--s); height: var(--s); flex: none; }
-		.tile .rv-ico { --rv-ico-size: 20px; }
+		.peek { grid-template-columns: repeat(4, 52px); gap: 10px; }
+		.tile { width: 52px; height: 52px; }
 		.stack-btn { width: 100%; min-width: 0; }
 		.stack { margin-top: -22px; }
 	}

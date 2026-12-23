@@ -17,12 +17,8 @@ export const hero = {
 export const peek: readonly (readonly [string, string, string?])[] = [
 	['Kubernetes', 'kubernetes'],
 	['Docker', 'docker'],
-	['Jenkins', 'jenkins'],
 	['HashiCorp Vault', 'vault', '#000000'],
-	['Grafana', 'grafana'],
-	['Linux · Fedora', 'fedora'],
-	['Java 25', 'java'],
-	['Angular', 'angular']
+	['Claude Code', 'claude']
 ];
 
 export type Tool = readonly [name: string, where: string, icon: string];
