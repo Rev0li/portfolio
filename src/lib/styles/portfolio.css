@@ -1,7 +1,7 @@
 /**
  * CSS propre au portfolio.
  * Tokens, base de page et composants viennent de MyCss (CDN, version figée dans app.html).
- * Ici : uniquement ce qui n'a de sens que sur ce site (bandeau live, sections plein écran,
+ * Ici : uniquement ce qui n'a de sens que sur ce site (sections plein écran,
  * placement des stickers, réglages mobiles de la Home). Uniquement des tokens --rv-*.
  */
 

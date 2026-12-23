@@ -23,8 +23,7 @@ npm test           # tests
 docker compose up --build   # image de prod, http://localhost:49154
 ```
 
-Réglages du serveur : copier `.env.example` en `.env` (services sondés par le
-bandeau live).
+Réglages du serveur : copier `.env.example` en `.env`.
 
 ## Structure
 

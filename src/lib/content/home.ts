@@ -155,38 +155,25 @@ export const projects = {
 	next: { question: 'Et derrière, quelle méthode ?', label: '[ 02 ] Comment je travaille' }
 } as const;
 
-export type Lane = { text: string; chips?: readonly string[] };
+/** Une vraie demande, du début à la fin : l'espacement de l'accueil (PF-35 et PF-36). */
+export type Step = { name: string; by: 'moi' | 'IA'; text: string; note: string; links?: { label: string; href: string }[] };
 
 export const method = {
 	number: '[ 02 ]',
 	title: 'Comment je travaille',
-	sub: 'Je conçois, je pilote, je décide.',
-	subAi: 'L’IA avance en parallèle, jamais à ma place.',
-	tableLabel: 'Ce que je fais et ce que fait l’IA, de l’idée à la prod',
-	phases: ['Idée', 'Conception', 'Réalisation', 'Vérification', 'Prod'],
-	tabsLabel: 'Les 5 étapes, de l’idée à la prod',
-	stepHint: 'touchez une étape',
-	me: {
-		label: 'moi',
-		cells: [
-			{ text: 'Je pars d’un besoin réel et je le formule.' },
-			{ text: 'Je me documente, je conçois l’architecture et je découpe en tickets.', chips: ['doc officielle', 'Jira · GitHub Issues'] },
-			{ text: 'Je cadre chaque ticket et je relis chaque diff.' },
-			{ text: 'Je tranche : merge, ou retour en arrière.' },
-			{ text: 'Je valide la mise en prod et je surveille.' }
-		] satisfies Lane[]
-	},
-	ai: {
-		label: 'IA',
-		cells: [
-			{ text: 'Je dicte, elle reformule et pose les questions qui fâchent.', chips: ['Whisper local'] },
-			{ text: 'Elle cherche et compare les sources, puis challenge le plan.', chips: ['Perplexity', 'Claude Code'] },
-			{ text: 'Code, tests, docs : elle exécute ce qui se répète.', chips: ['Claude Code', 'Copilot', 'skills maison'] },
-			{ text: 'Audit, revue et tests en continu.', chips: ['agents d’audit', 'CI'] },
-			{ text: 'Le pipeline enchaîne build, tests et déploiement, sans geste manuel.', chips: ['pipeline CI/CD complet'] }
-		] satisfies Lane[]
-	},
-	next: { question: 'Et d’où je viens ?', label: '[ 03 ] Mon parcours' }
+	sub: 'Je décide, l’IA exécute. Voici une vraie demande.',
+	window: 'demande.app',
+	steps: [
+		{ name: 'Je demande', by: 'moi', text: '« Sur PC, l’espacement n’est pas tout à fait bien fait. »', note: 'Dictée à voix haute, avec une capture d’écran.' },
+		{ name: 'L’IA propose', by: 'IA', text: 'Titre et photo à l’échelle de l’écran, quatre logos au lieu de huit.', note: 'Elle explique la cause avant de corriger : des tailles bloquées, quel que soit l’écran.' },
+		{ name: 'Je tranche', by: 'moi', text: '« Dans l’ordre : Kubernetes, Claude, Vault, Docker. »', note: 'Et le fond noir de Vault disparaît.' },
+		{ name: 'On vérifie', by: 'IA', text: '45 tests et huit tailles d’écran.', note: 'Si un contrôle échoue, rien ne part en ligne.' },
+		{ name: 'En ligne', by: 'moi', text: 'C’est l’accueil que vous venez de voir.', note: 'Le code est public, chaque changement aussi.', links: [
+			{ label: 'L’espacement', href: 'https://github.com/Rev0li/portfolio/pull/67' },
+			{ label: 'Les logos', href: 'https://github.com/Rev0li/portfolio/pull/69' }
+		] }
+	] satisfies Step[] as readonly Step[],
+	next: { question: 'Et d’où je viens ?', label: '[ 03 ] Mon parcours' }
 } as const;
 
 export const contact = {
@@ -204,17 +191,12 @@ export const contact = {
 	footer: { built: '[ construit en SvelteKit, servi depuis mon NAS ]', copyright: '© 2026 Oliver Kientzler' }
 } as const;
 
-export const live = {
-	label: 'live',
-	region: 'Statut de mon infra en direct',
-	pause: 'Mettre le défilement en pause',
-	play: 'Relancer le défilement',
-	self: 'portfolio en ligne',
-	up: (name: string) => `${name} en ligne`,
-	down: (name: string) => `${name} hors ligne`,
-	latency: 'temps de réponse',
-	deployed: 'dernier déploiement',
-	commits: 'commits publics cette semaine'
+export const stats = {
+	region: 'Mon activité publique sur GitHub',
+	prs: 'PR fusionnées',
+	commits: 'commits en 30 jours',
+	deployed: 'dernière mise en ligne',
+	link: 'Voir sur GitHub'
 } as const;
 
 /** Page projet Kata.io : le jeu dans une fenêtre, sur ordinateur. */
