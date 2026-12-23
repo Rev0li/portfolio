@@ -7,7 +7,7 @@ services:
     ports:
       - "49154:3000"
     read_only: true
-    # Réglages du serveur (LIVE_SERVICES du bandeau live) : voir .env.example
+    # Réglages du serveur : voir .env.example
     env_file: .env
     environment:
       # Derrière le Caddy du VPS : vraie adresse publique du site

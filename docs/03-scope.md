@@ -11,7 +11,7 @@ Le rempart anti scope-creep. Si une demande tombe dans les non-goals, on dit non
 - Section IA & workflow avec des chiffres factuels et modestes.
 - Fiches projets ; SongSurf présenté par une **vidéo teaser** (tunnel tuto :
   téléchargement d'un titre libre de droits, fonctionnalités principales).
-- Bandeau live (statut des services, dernier déploiement).
+- Chiffres GitHub publics (PR, commits, dernière mise en ligne) ; le bandeau live a été retiré (PF-37).
 - Contact : bouton « M'écrire » (alias anonaddy), GitHub, LinkedIn, CV (formulaire retiré, ADR-009).
 - CI GitHub Actions + déploiement Docker sur le NAS.
 
@@ -29,7 +29,6 @@ Le rempart anti scope-creep. Si une demande tombe dans les non-goals, on dit non
 |---|---|---|---|
 | Recoupement d'indices (secteur, maison mère, localisation, projets) qui identifie l'entreprise | Élevé | Moyenne | Projets internes décrits de façon générique ; faire relire les textes « stage » par le tuteur |
 | Chiffres IA perçus comme gonflés | Élevé | Moyenne | Chiffres tirés des repos (vérifiables) ou minimisés ; une phrase de méthode à côté |
-| Fuite d'infos infra via le bandeau live | Élevé | Faible | `/api/live` agrégé, revue sécurité dans le ticket |
 | Spam via le formulaire | — | — | Sans objet depuis ADR-009 (plus de formulaire) |
 | Le style rétro fait « gadget » | Moyen | Moyenne | Maquette validée avant le code (PF-03) ; règles MyCss : 2 couleurs fortes max, animations courtes |
 | MyCss v1 en retard | Moyen | Moyenne | Thème du portfolio sur variables CSS locales, rebranchées sur MyCss dès la v1 |
@@ -39,7 +38,7 @@ Le rempart anti scope-creep. Si une demande tombe dans les non-goals, on dit non
 - [x] **Envoi du formulaire de contact** — tranché le 2026-11-02 : bot Telegram (PF-12), puis **formulaire retiré** le même jour (PF-23) : bouton « M'écrire » (mailto) + liens, plus simple et sans service à maintenir. Contrainte d'origine : gratuit, le plus simple possible, self-host si possible.
   Recommandation : **bot Telegram appelé directement par `/api/contact`** (un `fetch` vers la Bot API, zéro service en plus, notification instantanée sur le téléphone).
   Alternative self-host : **ntfy** dans un conteneur sur le NAS. n8n écarté : un service entier pour un seul appel HTTP.
-- [ ] **Source du bandeau live** — piste « logs agrégés » écartée en v1 (lourd, risque de fuite).
+- [x] **Source du bandeau live** — sans objet : bandeau retiré le 2026-12-23 (PF-37). piste « logs agrégés » écartée en v1 (lourd, risque de fuite).
   Recommandation : (1) sondes HTTP des services publics (en ligne / hors ligne) ; (2) API GitHub pour la date du dernier déploiement et le nombre de mises à jour de dépendances mergées (Dependabot/Renovate), ce qui raconte « je maintiens ». Le tout agrégé côté serveur et mis en cache.
 - [x] **CV PDF téléchargeable** : oui, avec un **placeholder** pour l'instant ; le CV sera refait plus tard (sans téléphone dans la version publique).
 - [ ] Le tuteur valide-t-il la description anonymisée du stage et la stack citée ?

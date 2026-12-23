@@ -1,6 +1,5 @@
 <script lang="ts">
 	import Contact from '$lib/components/Contact.svelte';
-	import LiveTicker from '$lib/components/LiveTicker.svelte';
 	import Hero from '$lib/components/Hero.svelte';
 	import History from '$lib/components/History.svelte';
 	import Method from '$lib/components/Method.svelte';
@@ -20,6 +19,5 @@
 	<Projects />
 	<Method />
 	<History />
-	<LiveTicker />
 	<Contact />
 </main>
