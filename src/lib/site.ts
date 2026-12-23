@@ -1,6 +1,6 @@
 /** Données de base du site, partagées par les pages. */
 export const site = {
-	name: 'Olivier Kientzler',
+	name: 'Oliver Kientzler',
 	title: 'Portfolio — rev0li',
 	github: 'https://github.com/Rev0li',
 	githubUser: 'Rev0li'

@@ -3,6 +3,7 @@
 	import { hero, peek, stack, stackLabels } from '$lib/content/home';
 	import { toolColors } from '$lib/content/icons';
 	import { ico } from '$lib/mycss';
+	import { site } from '$lib/site';
 	import ScrambleName from './ScrambleName.svelte';
 	import StackApp from './StackApp.svelte';
 	import Window from './Window.svelte';
@@ -47,20 +48,18 @@
 </script>
 
 <section class="rv-sec hero" aria-labelledby="h-hero" bind:this={heroEl}>
-	<div class="top">
-		<p class="rv-px tagline">{hero.tagline}</p>
-		<span class="rv-label status"><span class="rv-dot" aria-hidden="true"></span>{hero.status}</span>
-	</div>
+	<p class="rv-px tagline">{hero.tagline}</p>
 
 	<div class="middle">
 		<div class="name-col">
 			<ScrambleName id="h-hero" text={hero.name} label={hero.nameLabel} />
 			<p class="def rv-mono rv-muted"><i>{hero.definition.word}</i>{hero.definition.rest}</p>
 		</div>
-		<Window title="moi.png" class="moi">
+		<Window title="moi.jpg" class="moi">
 			<div class="pic">
-				<img src="/img/chibi-560.webp" alt={hero.avatarAlt} width="272" height="272" />
+				<img src="/img/oliver-600.webp" alt={hero.avatarAlt} width="600" height="600" />
 			</div>
+			<div class="gh"><a class="rv-pill sm block" href={site.github}>{hero.github} <span aria-hidden="true">↗</span></a></div>
 		</Window>
 	</div>
 
@@ -101,32 +100,27 @@
 
 <style>
 	.hero {
-		justify-content: space-between; gap: 40px; box-sizing: border-box;
+		justify-content: space-between; gap: clamp(18px, 4vh, 40px); box-sizing: border-box;
 		min-height: calc(100svh - var(--rv-top)); padding-top: clamp(24px, 4.5vh, 48px); padding-bottom: clamp(16px, 2.5vh, 28px);
 		background-image: radial-gradient(var(--rv-dots) 1px, transparent 1.4px);
 		background-size: 18px 18px;
 	}
-	.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 16px; }
 	.tagline { margin: 0; font-size: 22px; line-height: 1.2; color: var(--rv-turq-ink); }
-	.status { display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500; }
-	.status .rv-dot { width: 10px; height: 10px; }
 	.middle { display: flex; flex-wrap: wrap; align-items: center; gap: 32px; }
 	.name-col { flex: 1 1 520px; display: flex; flex-direction: column; gap: 26px; padding-top: 48px; }
 	.def { margin: 0; font-size: 14px; letter-spacing: .02em; }
-	.middle :global(.moi) { flex: 0 0 300px; }
-	.pic {
-		height: 284px; display: flex; align-items: flex-end; justify-content: center;
-		background-color: color-mix(in oklab, var(--rv-turq) 14%, var(--rv-surface));
-		background-image: radial-gradient(var(--rv-dots) 1px, transparent 1.4px);
-		background-size: 14px 14px;
-	}
-	.pic img { display: block; width: 272px; height: 272px; object-fit: contain; }
+	.middle :global(.moi) { flex: 0 0 clamp(210px, 33vh, 300px); }
+	/* Infobulle plus large que la fenêtre : décalée pour ne pas élargir la page */
+	.middle :global(.moi .rv-win-tip) { left: calc(50% - 40px); }
+	.pic { border-bottom: var(--rv-line-w) solid var(--rv-ink); }
+	.pic img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+	.gh { padding: 12px; }
 	.bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px 40px; padding-top: 32px; }
 	.statement { margin: 0; max-width: 26em; font-size: 32px; line-height: 1.2; letter-spacing: -.025em; font-weight: 500; text-wrap: pretty; }
 	.tools-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
 	.peek { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 44px); gap: 8px; }
 	.tile {
-		width: 44px; height: 44px; display: grid; place-items: center;
+		box-sizing: border-box; width: 44px; height: 44px; display: grid; place-items: center;
 		border: var(--rv-line-w) solid var(--rv-line); border-radius: var(--rv-radius-md);
 		background: var(--t); color: var(--b);
 		transition: transform var(--rv-dur) var(--rv-ease), border-color var(--rv-dur) var(--rv-ease);
@@ -137,7 +131,7 @@
 	.chev { display: inline-block; transition: transform var(--rv-dur) var(--rv-ease); }
 	.chev.up { transform: rotate(180deg); }
 	.stack {
-		display: grid; grid-template-rows: 0fr; margin-top: -40px; opacity: 0; visibility: hidden; scroll-margin: 96px;
+		display: grid; grid-template-rows: 0fr; margin-top: calc(-1 * clamp(18px, 4vh, 40px)); opacity: 0; visibility: hidden; scroll-margin: 96px;
 		transition: grid-template-rows .42s cubic-bezier(.2, .7, .2, 1), margin-top .42s cubic-bezier(.2, .7, .2, 1), opacity .25s ease, visibility 0s linear .42s;
 	}
 	.stack.open {
@@ -158,16 +152,11 @@
 	/* Mobile : tout en colonne, moi.png à droite sous le nom, 8 logos sur une ligne, stack pleine largeur */
 	@media (max-width: 760px) {
 		.hero { justify-content: flex-start; gap: 22px; padding-top: 24px; padding-bottom: 16px; }
-		.top { flex-direction: column; gap: 10px; }
 		.tagline { font-size: 17px; line-height: 1.25; }
-		.status { gap: 10px; font-size: 11px; }
-		.status .rv-dot { width: 7px; height: 7px; }
 		.middle { flex-direction: column; align-items: stretch; gap: 14px; }
 		.name-col { flex: none; gap: 14px; padding-top: 0; }
 		.def { font-size: 12px; letter-spacing: .01em; line-height: 1.5; }
 		.middle :global(.moi) { flex: none; width: 228px; align-self: flex-end; margin-top: -6px; }
-		.pic { height: 196px; }
-		.pic img { width: 190px; height: 190px; }
 		.bottom { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 22px; padding-top: 20px; }
 		.statement { font-size: 22px; letter-spacing: -.02em; }
 		.tools-row { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 22px; }

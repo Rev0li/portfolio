@@ -50,7 +50,7 @@
 		</div>
 		<div class="row">
 			<a class="rv-ulink" href="#top">Lien souligné</a>
-			<span class="rv-label" style="display: inline-flex; align-items: center; gap: 10px"><span class="rv-dot" aria-hidden="true"></span>[ Disponible — CDI · mars 2027 ]</span>
+			<span class="rv-label" style="display: inline-flex; align-items: center; gap: 10px"><span class="rv-dot" aria-hidden="true"></span>[ En ligne ]</span>
 		</div>
 	</section>
 
@@ -58,9 +58,9 @@
 		<h2 id="h-fenetres" class="rv-label">[ 04 ] Fenêtres</h2>
 		<p class="rv-muted">Glisse une fenêtre par sa barre ; double-clic pour la replacer.</p>
 		<div class="row top">
-			<Window title="moi.png" class="moi">
+			<Window title="moi.jpg" class="moi">
 				<div class="moi-pic">
-					<img src="/img/chibi-560.webp" alt="Oliver en version chibi, lunettes rondes et chignon, devant son ordinateur" width="272" height="272" />
+					<img src="/img/oliver-600.webp" alt="Portrait d’Oliver Kientzler" width="272" height="272" />
 				</div>
 			</Window>
 			<Window title="message.txt" class="msg">
