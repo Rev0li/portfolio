@@ -11,15 +11,15 @@
 
 <svelte:head>
 	<title>{pageTitle()}</title>
-	<meta name="description" content="Ingénieur DevOps & IA à Lyon : CI/CD, Kubernetes, infra self-host. Disponible en CDI en mars 2027." />
+	<meta name="description" content="Ingénieur DevOps & IA à Lyon : CI/CD, Kubernetes, infra self-host." />
 </svelte:head>
 
 <SiteHeader />
-<LiveTicker />
 <main id="top">
 	<Hero />
 	<Projects />
 	<Method />
 	<History />
+	<LiveTicker />
 	<Contact />
 </main>

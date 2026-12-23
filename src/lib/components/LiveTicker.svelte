@@ -64,11 +64,8 @@
 
 <style>
 	.rv-ticker {
-		position: sticky; top: 56px; z-index: 4;
 		display: flex; align-items: stretch; height: 32px; box-sizing: border-box;
-		border-bottom: var(--rv-line-w) solid var(--rv-line);
-		background: color-mix(in oklab, var(--rv-bg) 92%, transparent);
-		backdrop-filter: blur(8px);
+		border-top: var(--rv-line-w) solid var(--rv-line);
 	}
 	.head {
 		position: relative; z-index: 1; flex: none;

@@ -2,11 +2,8 @@
  * CSS propre au portfolio.
  * Tokens, base de page et composants viennent de MyCss (CDN, version figée dans app.html).
  * Ici : uniquement ce qui n'a de sens que sur ce site (bandeau live, sections plein écran,
- * placement des stickers, avatar chibi, réglages mobiles de la Home). Uniquement des tokens --rv-*.
+ * placement des stickers, réglages mobiles de la Home). Uniquement des tokens --rv-*.
  */
-
-/* ── Hauteur collée en haut : barre 56 px (MyCss) + bandeau live de 32 px ── */
-:root:has(.rv-ticker) { --rv-top: 88px; }
 
 /* ── Sections « un écran » : remplissent exactement la fenêtre sous la barre du haut ;
    titre en haut, question vers la suite en bas. Plus hautes si le contenu l'exige. ── */
@@ -27,9 +24,6 @@
 /* ── Stickers (MyCss, 3 max sur le site) : placement à côté des titres ── */
 .rv-sticker { margin: -18px 0 0 14px; }
 
-/* ── Avatar : cadrage du portrait chibi détouré ── */
-.rv-avatar img { position: absolute; left: -19px; top: -12px; width: 74px; height: 74px; object-fit: fill; }
-
 /* ── Mobile (≤ 760 px) : pensé parcours par parcours, pas le PC rétréci (planche « Home · 390 ») ── */
 @media (max-width: 760px) {
 	:root {
@@ -38,7 +32,6 @@
 		--rv-text-h2: clamp(34px, 11.5vw, 44px); /* 44 px dès ~380 px, moins sur très petit écran */
 		--rv-text-hero: clamp(40px, 14vw, 54px); /* « DevOps & IA » tient sur une ligne dès 320 px */
 	}
-	:root:has(.rv-ticker) { --rv-top: 56px; } /* bandeau live masqué en mobile */
 	/* Sections : plus de plein écran, elles prennent la hauteur de leur contenu */
 	.rv-sec.screen { min-height: 0; justify-content: flex-start; padding-top: 48px; padding-bottom: 28px; }
 	.rv-sec.compact { gap: 22px; }

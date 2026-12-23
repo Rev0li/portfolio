@@ -3,7 +3,7 @@
  * La même version est écrite dans app.html (feuilles de style, favicon) ; un test vérifie
  * que les deux restent alignées.
  */
-export const MYCSS_VERSION = 'v1.3.0';
+export const MYCSS_VERSION = 'v1.5.0';
 export const MYCSS = `https://cdn.jsdelivr.net/gh/Rev0li/MyCss@${MYCSS_VERSION}`;
 
 /** Adresse absolue d'un fichier de assets/ (ex. asset('stickers/onigiri.svg')). */

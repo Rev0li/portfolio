@@ -59,11 +59,7 @@
 			<span class="step-h"><b>{method.phases[step]}</b><span class="rv-label rv-muted">[ {pad(step)} / {pad(n - 1)} ]</span></span>
 			{#each [{ key: 'me', cell: method.me.cells[step] }, { key: 'ai', cell: method.ai.cells[step] }] as { key, cell } (key)}
 				<div class="lane {key}">
-					{#if key === 'me'}
-						<span class="lane-av"><img src="/img/chibi-160.webp" alt={method.me.label} width="28" height="28" /></span>
-					{:else}
-						<span class="lane-av" role="img" aria-label={method.ai.label}>✦</span>
-					{/if}
+					<span class="rv-label who">{key === 'me' ? method.me.label : method.ai.label}</span>
 					<span class="lane-txt">
 						<span>{cell.text}</span>
 						{#if cell.chips}<span class="chips {key}">{#each cell.chips as chip (chip)}<i>{chip}</i>{/each}</span>{/if}
@@ -83,11 +79,6 @@
 		{#each [{ key: 'me', lane: method.me }, { key: 'ai', lane: method.ai }] as { key, lane } (key)}
 			<div class="row" role="row">
 				<span class="lane-h rv-label {key}" role="rowheader">
-					{#if key === 'me'}
-						<span class="av"><img src="/img/chibi-160.webp" alt="" width="32" height="32" /></span>
-					{:else}
-						<span class="av ai" aria-hidden="true">✦</span>
-					{/if}
 					{lane.label}
 				</span>
 				{#each lane.cells as cell, i (i)}
@@ -112,7 +103,7 @@
 	.sub { margin: 0; font-size: 19px; letter-spacing: -.01em; }
 	.ai-txt { color: var(--rv-violet-ink); font-weight: 600; }
 
-	.lanes { display: grid; grid-template-columns: 104px repeat(5, minmax(0, 1fr)); row-gap: 8px; }
+	.lanes { display: grid; grid-template-columns: 64px repeat(5, minmax(0, 1fr)); row-gap: 8px; }
 	.row { display: contents; }
 	.corner, .ph { grid-row: 1; }
 	.row:nth-child(2) > * { grid-row: 2; }
@@ -123,12 +114,6 @@
 	.ph .rv-px { font-size: 15px; color: var(--rv-muted); }
 	.lane-h { grid-column: 1; display: flex; align-items: center; gap: 10px; }
 	.lane-h.ai { color: var(--rv-violet-ink); }
-	.av {
-		flex: none; width: 32px; height: 32px; display: grid; place-items: center; overflow: hidden; border-radius: 50%;
-		border: 1.5px solid var(--rv-turq); background: color-mix(in oklab, var(--rv-turq) 14%, var(--rv-surface));
-	}
-	.av img { width: 32px; height: 32px; object-fit: cover; }
-	.av.ai { border-color: var(--rv-violet); background: color-mix(in oklab, var(--rv-violet) 18%, var(--rv-surface)); font-size: 15px; }
 
 	/* Cellules : plus marquées en clair, plus discrètes en sombre */
 	.cell {
@@ -197,12 +182,11 @@
 		.step { display: flex; flex-direction: column; min-height: 236px; margin-top: 4px; border: var(--rv-line-w) solid var(--rv-line); border-radius: 14px; overflow: hidden; background: var(--rv-surface); }
 		.step-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 12px 14px; border-bottom: var(--rv-line-w) solid var(--rv-line); }
 		.step-h b { font-size: 20px; letter-spacing: -.02em; }
-		.lane { flex: 1; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; padding: 12px 14px; font-size: 15px; line-height: 1.45; }
+		.lane { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; font-size: 15px; line-height: 1.45; }
 		.lane.me { font-weight: 500; background: color-mix(in oklab, var(--rv-turq) 12%, var(--rv-surface)); }
 		.lane.ai { color: color-mix(in oklab, var(--rv-ink) 80%, transparent); background: color-mix(in oklab, var(--rv-violet) 14%, var(--rv-surface)); }
-		.lane-av { width: 28px; height: 28px; display: grid; place-items: center; overflow: hidden; border-radius: 50%; border: 1.5px solid var(--rv-turq); background: var(--rv-surface); font-size: 13px; }
-		.lane-av img { width: 28px; height: 28px; object-fit: cover; }
-		.lane.ai .lane-av { border-color: var(--rv-violet); color: var(--rv-violet-ink); }
+		.who { color: var(--rv-turq-ink); }
+		.lane.ai .who { color: var(--rv-violet-ink); }
 		.lane-txt { display: flex; flex-direction: column; gap: 8px; }
 		.chips { gap: 5px; }
 		.chips i { padding: 2px 8px; font-size: 10.5px; }
