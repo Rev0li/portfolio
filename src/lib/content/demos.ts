@@ -15,10 +15,11 @@ export const demoLabels = {
 } as const;
 
 export const pages = [
-	{ name: 'Pipeline CI/CD', href: '/projets/cicd' },
 	{ name: 'Infra self-host', href: '/projets/infra' },
 	{ name: 'rev0auth', href: '/projets/rev0auth' },
 	{ name: 'SongSurf', href: '/projets/songsurf' },
+	{ name: 'Pipeline CI/CD', href: '/projets/cicd' },
+	{ name: 'Atelier IA', href: '/projets/ia' },
 	{ name: 'Kata.io', href: '/projets/kata' }
 ] as const;
 

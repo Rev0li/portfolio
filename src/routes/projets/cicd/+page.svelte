@@ -2,15 +2,9 @@
 	import CicdPipeline from '$lib/components/CicdPipeline.svelte';
 	import CicdVault from '$lib/components/CicdVault.svelte';
 	import ThemeToggle from '$lib/components/ThemeToggle.svelte';
+	import { otherPages } from '$lib/content/demos';
 	import { cicdPage as t } from '$lib/content/cicd';
 	import Seo from '$lib/components/Seo.svelte';
-
-	const others = [
-		{ n: '02', name: 'Infra self-host', href: '/projets/infra' },
-		{ n: '03', name: 'rev0auth', href: '/projets/rev0auth' },
-		{ n: '04', name: 'SongSurf', href: '/projets/songsurf' },
-		{ n: '05', name: 'Kata.io', href: '/projets/kata' }
-	];
 </script>
 
 <Seo title={t.title} description={t.line} />
@@ -50,7 +44,7 @@
 		<p>{t.end.question}</p>
 		<nav class="others" aria-label={t.end.others}>
 			<span class="rv-label rv-muted">{t.end.others}</span>
-			{#each others as o (o.href)}<a href={o.href}><span class="rv-mono">{o.n}</span>{o.name}</a>{/each}
+			{#each otherPages('/projets/cicd') as { name, href } (href)}<a {href}>{name}</a>{/each}
 		</nav>
 		<a class="rv-pill gel" href="/#contact">{t.end.cta} <span aria-hidden="true">→</span></a>
 	</footer>
@@ -83,7 +77,6 @@
 		display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--rv-line-strong); border-radius: 999px;
 		background: var(--rv-surface); text-decoration: none; font-size: 14px; font-weight: 600; transition: border-color .2s ease, color .2s ease;
 	}
-	.others a .rv-mono { font-size: 11px; color: var(--rv-muted); }
 	.others a:hover { border-color: var(--rv-turq-ink); color: var(--rv-turq-ink); }
 	@media (max-width: 1100px) { .meta { gap: 8px 24px; } .meta div + div { padding-left: 0; border-left: 0; } }
 	@media (max-width: 1023px) { h1 { font-size: var(--rv-text-h2); } }
