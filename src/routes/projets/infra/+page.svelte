@@ -4,15 +4,12 @@
 	import ThemeToggle from '$lib/components/ThemeToggle.svelte';
 	import { otherPages } from '$lib/content/demos';
 	import { infraPage as t } from '$lib/content/infra';
-	import { pageTitle } from '$lib/site';
+	import Seo from '$lib/components/Seo.svelte';
 
 	let face = $state<'demo' | 'sheet'>('demo');
 </script>
 
-<svelte:head>
-	<title>{pageTitle(t.title)}</title>
-	<meta name="description" content={t.line} />
-</svelte:head>
+<Seo title={t.title} description={t.line} />
 
 <header class="rv-nav">
 	<a class="rv-nav-link" href="/#projets"><span aria-hidden="true">←&nbsp;</span>{t.back}</a>

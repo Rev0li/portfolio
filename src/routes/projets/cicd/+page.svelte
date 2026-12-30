@@ -3,7 +3,7 @@
 	import CicdVault from '$lib/components/CicdVault.svelte';
 	import ThemeToggle from '$lib/components/ThemeToggle.svelte';
 	import { cicdPage as t } from '$lib/content/cicd';
-	import { pageTitle } from '$lib/site';
+	import Seo from '$lib/components/Seo.svelte';
 
 	const others = [
 		{ n: '02', name: 'Infra self-host', href: '/projets/infra' },
@@ -13,10 +13,7 @@
 	];
 </script>
 
-<svelte:head>
-	<title>{pageTitle(t.title)}</title>
-	<meta name="description" content={t.line} />
-</svelte:head>
+<Seo title={t.title} description={t.line} />
 
 <header class="rv-nav">
 	<a class="rv-nav-link" href="/#projets"><span aria-hidden="true">←&nbsp;</span>{t.back}</a>

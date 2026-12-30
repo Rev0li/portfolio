@@ -1,6 +1,9 @@
 /** Données de base du site, partagées par les pages. */
 export const site = {
 	name: 'Oliver Kientzler',
+	job: 'Ingénieur DevOps & IA',
+	/** adresse publique, sans barre finale */
+	url: 'https://portfolio.rev0li.duckdns.org',
 	title: 'Portfolio — rev0li',
 	github: 'https://github.com/Rev0li',
 	githubUser: 'Rev0li'

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://portfolio.rev0li.duckdns.org/sitemap.xml
