@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { demoLabels as t, otherPages } from '$lib/content/demos';
-	import { pageTitle } from '$lib/site';
+	import Seo from './Seo.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
 	import Window from './Window.svelte';
 
@@ -23,10 +23,7 @@
 </script>
 
 <!-- Cadre commun des démos simulées : la fenêtre à gauche, le journal à droite (dessous en mobile) -->
-<svelte:head>
-	<title>{pageTitle(page.title)}</title>
-	<meta name="description" content={page.line} />
-</svelte:head>
+<Seo title={page.title} description={page.line} />
 
 <header class="rv-nav">
 	<a class="rv-nav-link" href="/#projets"><span aria-hidden="true">←&nbsp;</span>{t.back}</a>

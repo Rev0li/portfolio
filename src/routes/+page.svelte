@@ -5,13 +5,10 @@
 	import Method from '$lib/components/Method.svelte';
 	import Projects from '$lib/components/Projects.svelte';
 	import SiteHeader from '$lib/components/SiteHeader.svelte';
-	import { pageTitle } from '$lib/site';
+	import Seo from '$lib/components/Seo.svelte';
 </script>
 
-<svelte:head>
-	<title>{pageTitle()}</title>
-	<meta name="description" content="Ingénieur DevOps & IA à Lyon : CI/CD, Kubernetes, infra self-host." />
-</svelte:head>
+<Seo description="Ingénieur DevOps & IA à Lyon : CI/CD, Kubernetes, infra self-host." />
 
 <SiteHeader />
 <main id="top">
