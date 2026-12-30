@@ -92,7 +92,7 @@ export const stackLabels = {
 export type Level = { tag: string; years: string; title: string; text: string; color: string; current?: boolean };
 
 export const history = {
-	number: '[ 03 ]',
+	number: '[ 02 ]',
 	title: ['Du coup de feu', 'au déploiement'],
 	levels: [
 		{ tag: 'LV.1', years: '2010 — 2020', title: 'Cuisinier', text: ' pendant dix ans, j’ai appris en plein coup de feu : la mise en place fait tout, un plat raté ne sort pas.', color: 'var(--rv-ocre)' },
@@ -100,26 +100,24 @@ export const history = {
 		{ tag: 'LV.3', years: '2024 — 2026', title: '42 Lyon', text: ', sans profs : apprendre des autres, se gérer seul, et relire le code d’un pair avec un œil critique mais constructif.', color: 'var(--rv-violet)' },
 		{ tag: 'LV.MAX', years: '2026 — maintenant', title: 'Aujourd’hui', text: ', les commandes sont devenues des déploiements, la mise en place un pipeline, et le plat une idée servie en production, sécurisée.', color: 'var(--rv-turq)', current: true }
 	] satisfies Level[],
-	next: { question: 'Un projet en tête ?', label: '[ 04 ] Contact' }
+	next: { question: 'Un projet en tête ?', label: '[ 03 ] Contact' }
 } as const;
 
-export type ProjectPreview = 'cicd' | 'infra' | 'auth' | 'song' | 'kata';
+export type ProjectPreview = 'infra' | 'cicd' | 'ai' | 'kata';
 export type Project = {
 	n: string;
 	preview: ProjectPreview;
 	name: string;
-	line: string;
 	app: string;
 	kind: string;
-	/** type en version courte (tuiles mobile) */
-	kindShort: string;
-	pitch: string;
+	/** ce qui posait problème, en une phrase */
+	problem: string;
+	/** ce que j'ai construit pour y répondre */
+	solution: string;
 	href: string;
 	cta: string;
-	/** lien vers un autre site : s'ouvre avec ↗ au lieu de → */
-	external?: boolean;
-	/** version PC : page du portfolio qui embarque le projet (href reste le lien direct en mobile et tablette) */
-	embed?: string;
+	/** pièces du projet qui ont leur propre démo */
+	parts?: readonly { label: string; href: string }[];
 };
 
 const kataUrl = 'https://kata-io.vercel.app';
@@ -127,19 +125,17 @@ const kataUrl = 'https://kata-io.vercel.app';
 export const projects = {
 	number: '[ 01 ]',
 	title: 'Projets',
-	sub: 'Pas de captures d’écran : survolez un projet, il se lance en version démo.',
-	subTouch: 'Pas de captures d’écran : touchez un projet, il se lance en version démo.',
-	subMobile: 'Cinq projets, du plus important au plus ancien. Touchez-en un pour ouvrir sa page.',
-	othersLabel: 'Autres projets',
-	see: 'Voir le projet',
+	sub: 'Trois problèmes concrets, et ce que j’ai construit pour les résoudre.',
 	listLabel: 'Projets, par ordre d’importance',
+	problemLabel: 'Le problème',
+	solutionLabel: 'Ma solution',
+	partsLabel: 'À essayer aussi',
 	items: [
-		{ n: '01', preview: 'cicd', name: 'DevOps — Pipeline CI/CD', line: 'Une appli métier critique, de Git à Kubernetes.', app: 'pipeline.app', kind: 'Projet pro · en entreprise', kindShort: 'Pro', pitch: 'Suivez un merge jusqu’en production : build, registre d’images, GitOps, Kubernetes, secrets Vault et supervision.', href: '/projets/cicd', cta: 'Voir le cas d’étude' },
-		{ n: '02', preview: 'infra', name: 'Infra self-host', line: 'NAS + VPS : le serveur qui fait tourner ce site.', app: 'infra.app', kind: 'Projet perso', kindShort: 'Perso', pitch: 'Suivez une requête à travers le pare-feu, le reverse proxy, l’auth et le tunnel, jusqu’à la maison.', href: '/projets/infra', cta: 'Lancer la démo' },
-		{ n: '03', preview: 'auth', name: 'rev0auth', line: 'La porte d’entrée de tous mes services.', app: 'rev0auth.app', kind: 'Projet perso', kindShort: 'Perso', pitch: 'Connectez-vous avec un compte démo : une page vous est refusée, puis ouverte avec le bon rôle.', href: '/projets/rev0auth', cta: 'Lancer la démo' },
-		{ n: '04', preview: 'song', name: 'SongSurf', line: 'Trouver, ranger, écouter sa musique.', app: 'songsurf.app', kind: 'Projet perso', kindShort: 'Perso', pitch: 'Une démo guidée avec un titre libre de droits. Envie d’accéder à la vraie version ? Écrivez-moi.', href: '/projets/songsurf', cta: 'Lancer la démo' },
-		{ n: '05', preview: 'kata', name: 'Kata.io', line: 'Duel de kung-fu en 1 contre 1, dans le navigateur.', app: 'kata.io', kind: 'Projet perso', kindShort: 'Perso', pitch: 'Frappez, parez, esquivez : envoyez l’adversaire dans le lac. Seul contre les gardiens du temple, ou en duel avec un ami.', href: kataUrl, cta: 'Jouer à Kata.io', external: true, embed: '/projets/kata' }
-	] satisfies Project[],
+		{ n: '01', preview: 'infra', name: 'Ma plateforme', app: 'plateforme.app', kind: 'Projet perso · en service', problem: 'Ouvrir mes services au monde, sans ouvrir ma maison.', solution: 'Une seule entrée publique, une seule connexion, et un tunnel chiffré jusqu’à la maison. Ce site passe par là.', href: '/projets/infra', cta: 'Suivre une demande', parts: [{ label: 'La porte : rev0auth', href: '/projets/rev0auth' }, { label: 'La musique : SongSurf', href: '/projets/songsurf' }] },
+		{ n: '02', preview: 'cicd', name: 'Pipeline CI/CD', app: 'pipeline.app', kind: 'Projet pro · en entreprise', problem: 'Livrer une appli métier critique, sans mise en prod à la main.', solution: 'Un pipeline de sept étapes, de Git à Kubernetes. Les secrets restent dans Vault, jamais dans le code.', href: '/projets/cicd', cta: 'Voir le cas d’étude' },
+		{ n: '03', preview: 'ai', name: 'Atelier IA', app: 'atelier.app', kind: 'Au quotidien', problem: 'Aller vite avec l’IA, sans perdre la main.', solution: 'Je parle, elle propose, je tranche. Mes outils gardent la mémoire et posent les limites.', href: '/projets/ia', cta: 'Visiter l’atelier' }
+	] satisfies Project[] as readonly Project[],
+	bonus: { text: 'Et pour le plaisir, un jeu de kung-fu :', label: 'Kata.io', href: '/projets/kata' },
 	previews: {
 		cicdTop: 'git push · commit a3f9c1',
 		cicdSteps: ['Code', 'Revue', 'Build & tests', 'Image', 'GitOps', 'dev · IAT · UAT', 'prod'],
@@ -147,21 +143,16 @@ export const projects = {
 		infraZones: ['[ internet ]', '[ vps · public ]', '[ tunnel ]', '[ maison ]'],
 		infraNodes: ['Visiteur', 'Pare-feu', 'Caddy', 'rev0auth', 'Tailscale', 'NAS'],
 		infraServices: ['SongSurf', 'Seafile', 'Jellyfin', 'CouchDB', 'portfolio'],
-		authOk: 'rôle : démo ✓',
-		song: '♪ titre libre de droits',
-		kata: 'premier à 3 éjections',
-		leadPipe: ['Git', 'Build', 'Registre', 'GitOps', 'K8s']
+		aiSteps: ['Je parle', 'L’IA propose', 'Je tranche'],
+		kata: 'premier à 3 éjections'
 	},
-	next: { question: 'Et derrière, quelle méthode ?', label: '[ 02 ] Comment je travaille' }
+	next: { question: 'Et d’où je viens ?', label: '[ 02 ] Mon parcours' }
 } as const;
 
 /** Une vraie demande, du début à la fin : l'espacement de l'accueil (PF-35 et PF-36). */
 export type Step = { name: string; by: 'moi' | 'IA'; text: string; note: string; links?: { label: string; href: string }[] };
 
 export const method = {
-	number: '[ 02 ]',
-	title: 'Comment je travaille',
-	sub: 'Je décide, l’IA exécute. Voici une vraie demande.',
 	window: 'demande.app',
 	steps: [
 		{ name: 'Je demande', by: 'moi', text: '« Sur PC, l’espacement n’est pas tout à fait bien fait. »', note: 'Dictée à voix haute, avec une capture d’écran.' },
@@ -177,7 +168,7 @@ export const method = {
 } as const;
 
 export const contact = {
-	number: '[ 04 ]',
+	number: '[ 03 ]',
 	title: 'On en parle ?',
 	links: [
 		{ label: 'LinkedIn', icon: '↗', href: 'https://www.linkedin.com/in/oliver-kientzler-48088020a/' },

@@ -29,16 +29,11 @@
 			</div>
 			<div class="pi-svc">{#each t.infraServices as s (s)}<span>{s}</span>{/each}</div>
 		</div>
-	{:else if kind === 'auth'}
-		<div class="pa">
-			<i class="rv-ico" style:--ico={ico('ui', 'lock')} style:--rv-ico-size="22px" aria-hidden="true"></i>
-			<span class="pa-f"></span><span class="pa-f"></span>
-			<span class="pa-ok rv-mono">{t.authOk}</span>
-		</div>
-	{:else if kind === 'song'}
-		<div class="ps">
-			<span class="ps-eq">{#each Array(8) as _, i (i)}<i></i>{/each}</span>
-			<span class="rv-mono ps-t">{t.song}</span>
+	{:else if kind === 'ai'}
+		<div class="ai">
+			{#each t.aiSteps as step, i (step)}
+				<span class="ai-s" class:bot={i === 1}>{step}</span>
+			{/each}
 		</div>
 	{:else}
 		<div class="kt">
@@ -97,20 +92,17 @@
 	.pi-svc { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
 	.pi-svc span { font-family: var(--rv-font-mono); font-size: 11px; padding: 2px 8px; border-radius: 999px; border: var(--rv-line-w) solid color-mix(in oklab, var(--rv-turq) 60%, transparent); color: var(--rv-turq-ink); background: var(--rv-surface); }
 
-	/* rev0auth : formulaire et rôle accepté */
-	.pa { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 18px; border: var(--rv-line-w) solid var(--rv-ink); border-radius: var(--rv-radius-md); background: var(--rv-surface); transform: scale(1.4); }
-	.pa-f { width: 88px; height: 8px; border-radius: 4px; background: var(--rv-panel); }
-	.pa-ok { font-size: 10px; color: var(--rv-turq-ink); }
-
-	/* SongSurf : égaliseur */
-	.ps { display: flex; flex-direction: column; align-items: center; gap: 10px; transform: scale(1.5); }
-	.ps-eq { display: flex; align-items: flex-end; gap: 4px; height: 40px; }
-	.ps-eq i { width: 7px; height: 100%; border-radius: 2px; background: var(--rv-rose); transform-origin: bottom; animation: eq 1.1s ease-in-out infinite alternate; }
-	.ps-eq i:nth-child(2n) { animation-delay: -.4s; background: var(--rv-turq); }
-	.ps-eq i:nth-child(3n) { animation-delay: -.7s; }
-	.ps-eq i:nth-child(5) { animation-delay: -.2s; }
-	@keyframes eq { from { transform: scaleY(.2); } to { transform: scaleY(1); } }
-	.ps-t { font-size: 11px; color: var(--rv-muted); }
+	/* Atelier IA : une conversation, moi à droite et l'IA à gauche */
+	.ai { display: flex; flex-direction: column; gap: 10px; width: min(320px, 80%); }
+	.ai-s {
+		align-self: flex-end; padding: 8px 14px; border: var(--rv-line-w) solid var(--rv-ink); border-radius: 14px 14px 3px 14px;
+		background: var(--rv-turq); color: var(--rv-on-accent); font-size: 14px; font-weight: 600; animation: say 6s ease infinite;
+	}
+	.ai-s.bot { align-self: flex-start; border-radius: 14px 14px 14px 3px; background: var(--rv-violet); animation-name: say2; }
+	.ai-s:nth-child(3) { animation-name: say3; }
+	@keyframes say { 0% { opacity: 0; translate: 0 8px; } 6%, 92% { opacity: 1; translate: 0; } 100% { opacity: 0; } }
+	@keyframes say2 { 0%, 20% { opacity: 0; translate: 0 8px; } 27%, 92% { opacity: 1; translate: 0; } 100% { opacity: 0; } }
+	@keyframes say3 { 0%, 42% { opacity: 0; translate: 0 8px; } 49%, 92% { opacity: 1; translate: 0; } 100% { opacity: 0; } }
 
 	/* Kata.io : duel sur le dojo, l'adversaire finit dans le lac */
 	.kt { position: absolute; inset: 0; }
@@ -141,7 +133,7 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.pc-row span, .pi-dot, .ps-eq i, .kt-a, .kt-b { animation: none; }
+		.pc-row span, .pi-dot, .ai-s, .kt-a, .kt-b { animation: none; }
 		.pc-row span { background: var(--rv-turq); color: var(--rv-on-accent); }
 	}
 </style>

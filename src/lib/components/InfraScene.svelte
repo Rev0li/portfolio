@@ -99,7 +99,7 @@
 	<div class="cap">
 		<!-- annoncé seulement quand le visiteur choisit une étape, pas pendant la lecture -->
 		<div aria-live={playing ? 'off' : 'polite'}>
-			{#key k}<p>{k === 0 ? `${t.hello} ` : ''}{steps[k].text}</p>{/key}
+			{#key k}<p>{k === 0 ? `${t.hello} ` : ''}{steps[k].text}{#if steps[k].demo}{' '}<a class="rv-ulink" href={steps[k].demo?.href}>{steps[k].demo?.label} <span aria-hidden="true">→</span></a>{/if}</p>{/key}
 		</div>
 		<button type="button" class="toggle" onclick={() => (playing = !playing)}>
 			<span aria-hidden="true">{playing ? '❚❚' : '▶'}</span> {playing ? t.pause : t.play}

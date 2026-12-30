@@ -34,16 +34,18 @@ export type Step = {
 	/** Position de l'avion, puis de l'étiquette, dans un plan de 1200 × 500. */
 	plane: readonly [number, number];
 	pin: readonly [number, number];
+	/** démo de cette pièce, si elle en a une */
+	demo?: { label: string; href: string };
 };
 
 export const steps: readonly Step[] = [
 	{ name: 'Visiteur', sub: 'toi, sur Internet', text: 'Tu tapes l’adresse du site. Ta demande part sur Internet et ne connaît qu’une adresse : celle de l’avant-poste.', plane: [225, 345], pin: [170, 408] },
 	{ name: 'Pare-feu', sub: 'VPS OVH', text: 'Seul le strict nécessaire est ouvert. Tout le reste est refusé avant même d’entrer.', plane: [338, 212], pin: [338, 306] },
 	{ name: 'Caddy', sub: 'reverse proxy', text: 'L’accueil chiffre la connexion, puis t’oriente vers le bon service.', plane: [455, 150], pin: [455, 230] },
-	{ name: 'rev0auth', sub: 'authentification', text: 'Pour un service réservé aux membres, il faut montrer son badge : es-tu connecté, et as-tu le droit d’entrer ?', plane: [558, 222], pin: [558, 287] },
+	{ name: 'rev0auth', sub: 'authentification', text: 'Pour un service réservé aux membres, il faut montrer son badge : es-tu connecté, et as-tu le droit d’entrer ?', plane: [558, 222], pin: [558, 287], demo: { label: 'Essayer rev0auth', href: '/projets/rev0auth' } },
 	{ name: 'Tailscale', sub: 'le tunnel secret', text: 'L’avant-poste rejoint la maison par un tunnel chiffré, et n’y atteint que les services prévus.', plane: [700, 422], pin: [700, 440] },
 	{ name: 'NAS', sub: 'une pièce par appli', text: 'La maison n’a aucune porte sur la rue. Chaque appli vit dans sa propre pièce, isolée des autres.', plane: [950, 180], pin: [950, 322] },
-	{ name: 'Services', sub: 'musique, fichiers, films', text: 'Ta demande arrive enfin au service, qui te répond par le même chemin.', plane: [1060, 215], pin: [1062, 322] }
+	{ name: 'Services', sub: 'musique, fichiers, films', text: 'Ta demande arrive enfin au service, qui te répond par le même chemin.', plane: [1060, 215], pin: [1062, 322], demo: { label: 'Essayer SongSurf', href: '/projets/songsurf' } }
 ];
 
 export type Zone = 'net' | 'vps' | 'link' | 'home';

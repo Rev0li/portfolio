@@ -1,18 +1,10 @@
 <script lang="ts">
 	import { method } from '$lib/content/home';
 	import GithubStats from './GithubStats.svelte';
-	import NextQuestion from './NextQuestion.svelte';
 	import Window from './Window.svelte';
 
 	let current = $state(0);
 </script>
-
-<section id="methode" class="rv-sec rv-hair screen compact" aria-labelledby="h-methode">
-	<div class="head">
-		<span class="rv-label rv-muted">{method.number}</span>
-		<h2 id="h-methode" class="rv-h2">{method.title}</h2>
-		<p class="sub">{method.sub}</p>
-	</div>
 
 	<div class="proof">
 		<Window title={method.window}>
@@ -41,12 +33,7 @@
 		<GithubStats />
 	</div>
 
-	<NextQuestion href="#histoire" question={method.next.question} label={method.next.label} />
-</section>
-
 <style>
-	.head { display: flex; flex-direction: column; gap: 12px; }
-	.sub { margin: 0; font-size: 19px; letter-spacing: -.01em; }
 	.proof { display: flex; flex-direction: column; gap: clamp(20px, 2.6vh, 40px); }
 
 	.me { --who: var(--rv-turq); --who-ink: var(--rv-turq-ink); }
@@ -85,8 +72,6 @@
 	@keyframes show { from { opacity: 0; transform: translateY(6px); } }
 
 	@media (max-width: 760px) {
-		.head { gap: 10px; }
-		.sub { font-size: 17px; line-height: 1.4; }
 		.steps { display: flex; flex-direction: column; padding: 8px; }
 		.step { gap: 12px; min-height: 52px; padding: 0 12px; }
 		.panel { gap: 10px; padding: 16px 14px; }

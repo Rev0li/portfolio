@@ -8,11 +8,11 @@ const routeExists = (href: string) => existsSync(`src/routes${href}/+page.svelte
 
 describe('pages projet', () => {
 	it('chaque lien interne vers un projet ouvre une vraie page', () => {
-		const hrefs = projects.items.flatMap((p) => ('embed' in p ? [p.href, p.embed] : [p.href])).filter((h) => h?.startsWith('/')) as string[];
+		const hrefs = [projects.bonus.href, ...projects.items.flatMap((p) => [p.href, ...(p.parts ?? []).map((x) => x.href)])];
 		for (const href of [...hrefs, ...pages.map((p) => p.href)]) expect(routeExists(href), href).toBe(true);
 	});
 	it('une page ne se propose pas elle-même', () => {
-		expect(otherPages(authDemo.href).map((p) => p.name)).toEqual(['Pipeline CI/CD', 'Infra self-host', 'SongSurf', 'Kata.io']);
+		expect(otherPages(authDemo.href).map((p) => p.name)).toEqual(['Infra self-host', 'SongSurf', 'Pipeline CI/CD', 'Atelier IA', 'Kata.io']);
 	});
 });
 

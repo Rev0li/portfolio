@@ -24,7 +24,7 @@ Visiteur ──HTTPS──▶ VPS (reverse proxy, TLS)
 | Hero | Nom, intitulé, phrase d'accroche, statut de disponibilité, avatar pixel | Svelte |
 | Chiffres GitHub | PR fusionnées, commits sur 30 jours, dernière mise en ligne | Svelte + `/api/github` |
 | Schéma pipeline | Vulgarisation du CI/CD du stage (ADR-005) | SVG inline + Svelte |
-| Section IA & workflow | 3-4 cas factuels avant/après | Svelte |
+| Atelier IA (`/projets/ia`) | Quatre problèmes et leurs outils, une vraie demande, chiffres GitHub | Svelte |
 | Projets | Fiches SongSurf (teaser vidéo), rev0auth, infra, Kata.io (lien vers le jeu), + petits projets | Svelte |
 | Parcours | Timeline cuisine → Revoli → 42 → stage DevOps | Svelte |
 | Contact | Bouton « M’écrire » (mailto) + liens | Svelte |
@@ -32,10 +32,9 @@ Visiteur ──HTTPS──▶ VPS (reverse proxy, TLS)
 
 ## Ordre de la page (lecture d'un non-tech)
 1. **Hero** — comprendre en 5 secondes.
-2. **Projets** — la preuve par le produit.
-3. **Comment je travaille** — une vraie demande, de la dictée à la mise en ligne, et les chiffres GitHub.
-4. **Parcours** — l'histoire humaine.
-5. **Contact** — la conversion.
+2. **Projets** — trois histoires « problématique → ma solution » : la plateforme, le pipeline, l'atelier IA. Kata.io en bonus.
+3. **Parcours** — l'histoire humaine.
+4. **Contact** — la conversion.
 
 ## Flux principaux
 1. **Première visite** : requête → page pré-rendue dans la langue du navigateur
