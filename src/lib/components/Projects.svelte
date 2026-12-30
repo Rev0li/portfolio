@@ -9,42 +9,47 @@
 	let current = $state(0);
 	const p = $derived(projects.items[current]);
 
-	// Triangle de sécurité : voir $lib/aim
-	let pts: Point[] = [];
+	// Cône de visée : voir $lib/aim
+	const PAUSE_MS = 300; // la souris n'avance plus vers la fenêtre : elle choisit la ligne
+	let from: Point = { x: 0, y: 0 }; // dernier point sur la ligne choisie
+	let furthest = 0;
 	let pending: number | null = null;
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	let demoEl: HTMLElement;
-
-	const aiming = () => isAiming(pts, demoEl.getBoundingClientRect());
+	let listEl: HTMLElement;
 
 	function pick(i: number) {
 		clearTimeout(timer);
 		pending = null;
 		current = i;
 	}
+	function wait(i: number) {
+		clearTimeout(timer);
+		timer = setTimeout(() => pick(i), PAUSE_MS);
+	}
 	function onMove(e: MouseEvent) {
-		pts = [...pts, { x: e.clientX, y: e.clientY }].slice(-4);
-		if (pending != null && !aiming()) pick(pending);
+		const now = { x: e.clientX, y: e.clientY };
+		if (pending === null) from = now;
+		else if (!isAiming(from, now, demoEl.getBoundingClientRect())) {
+			pick(pending);
+			from = now;
+		} else if (now.x > furthest) {
+			furthest = now.x;
+			wait(pending);
+		}
 	}
 	function onLeave() {
 		clearTimeout(timer);
 		pending = null;
 	}
-	function onEnter(i: number) {
-		clearTimeout(timer);
-		if (!aiming()) return pick(i);
+	function onEnter(i: number, e: MouseEvent) {
+		if (i === current) return onLeave();
+		// Arrivée depuis l'extérieur de la liste : aucune ligne à protéger
+		const inside = e.relatedTarget instanceof Node && listEl.contains(e.relatedTarget);
+		if (!inside || !isAiming(from, { x: e.clientX, y: e.clientY }, demoEl.getBoundingClientRect())) return pick(i);
 		pending = i;
-		// la souris s'arrête sur la ligne : on la sélectionne
-		let last = pts.at(-1);
-		const check = () => {
-			const now = pts.at(-1);
-			if (now === last) pick(i);
-			else if (pending === i) {
-				last = now;
-				timer = setTimeout(check, 120);
-			}
-		};
-		timer = setTimeout(check, 120);
+		furthest = e.clientX;
+		wait(i);
 	}
 	onDestroy(() => clearTimeout(timer));
 </script>
@@ -92,7 +97,7 @@
 	</div>
 
 	<div class="proj desk">
-		<ol class="list" aria-label={projects.listLabel} onmousemove={onMove} onmouseleave={onLeave}>
+		<ol class="list" bind:this={listEl} aria-label={projects.listLabel} onmousemove={onMove} onmouseleave={onLeave}>
 			{#each projects.items as item, i (item.n)}
 				<li>
 					<button
@@ -103,7 +108,7 @@
 						aria-controls="demo-app"
 						onclick={() => pick(i)}
 						onfocus={() => pick(i)}
-						onmouseenter={() => onEnter(i)}
+						onmouseenter={(e) => onEnter(i, e)}
 					>
 						<span class="rv-px n">{item.n}</span>
 						<span class="txt"><span class="name">{item.name}</span><span class="line"><span class="rv-sr">{projects.problemLabel} : </span>{item.problem}</span></span>
