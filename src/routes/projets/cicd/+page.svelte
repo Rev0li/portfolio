@@ -7,6 +7,8 @@
 
 	const others = [
 		{ n: '02', name: 'Infra self-host', href: '/projets/infra' },
+		{ n: '03', name: 'rev0auth', href: '/projets/rev0auth' },
+		{ n: '04', name: 'SongSurf', href: '/projets/songsurf' },
 		{ n: '05', name: 'Kata.io', href: '/projets/kata' }
 	];
 </script>

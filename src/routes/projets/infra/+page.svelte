@@ -2,6 +2,7 @@
 	import InfraPlan from '$lib/components/InfraPlan.svelte';
 	import InfraScene from '$lib/components/InfraScene.svelte';
 	import ThemeToggle from '$lib/components/ThemeToggle.svelte';
+	import { otherPages } from '$lib/content/demos';
 	import { infraPage as t } from '$lib/content/infra';
 	import { pageTitle } from '$lib/site';
 
@@ -39,8 +40,7 @@
 		<a class="rv-pill gel" href="/#contact">{t.end.cta} <span aria-hidden="true">→</span></a>
 		<span class="spacer"></span>
 		<span class="rv-label rv-muted">{t.end.others}</span>
-		<a class="rv-ulink" href="/projets/cicd">{t.end.cicd}</a>
-		<a class="rv-ulink" href="/projets/kata">{t.end.kata}</a>
+		{#each otherPages('/projets/infra') as { name, href } (href)}<a class="rv-ulink" {href}>{name}</a>{/each}
 	</footer>
 </main>
 
