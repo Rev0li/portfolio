@@ -1,7 +1,9 @@
 // Le faux serveur de SongSurf : mêmes fonctions et mêmes réponses que le vrai api.js,
 // tout en mémoire. Rien n'est téléchargé, rien ne sort du navigateur.
 import { cover, FOUND, LIBRARY, RUNNING, SAMPLES } from '/src/demo/music.js';
-import { wait } from '/src/demo/boot.js';
+import { quest, wait } from '/src/demo/boot.js';
+
+quest('quest-songsurf');
 
 const SONG_MS = 3800; // durée d'un faux téléchargement
 
@@ -42,6 +44,14 @@ function status(artist, album) {
 	};
 }
 
+/** Album incomplet au départ, complet maintenant : la quête est faite. */
+const incomplete = (s) => { const { missing } = status(s.artist, s.album); return !!(missing.genre || missing.year || missing.track_number); };
+function filling(song, change) {
+	const before = incomplete(song);
+	change();
+	if (before && !incomplete(song)) quest('quest-fill');
+}
+
 // ── File de téléchargement : elle avance avec l'horloge ──
 let nextId = 1;
 let current = null; // { job, song, started }
@@ -64,6 +74,7 @@ function advance() {
 	if (current && now - current.started >= SONG_MS) {
 		if (!current.song.video) put(current.song);
 		record(current.song);
+		if (current.job.added) quest('quest-download');
 		current = null;
 		jobs = jobs.filter((j) => j.waiting.length);
 	}
@@ -125,12 +136,15 @@ export const api = {
 	download: (p) => answer(() => {
 		const known = SAMPLES.find((s) => s.url === p.url);
 		const next = job({ artist: p.artist, album: p.album || p.title, year: p.year ?? '', genre: known?.genre ?? '', titles: [p.title] });
+		next.added = true;
 		if (p.video) next.waiting[0].video = true;
 		jobs = [...jobs, next];
 		return { success: true, queue_size: 1 };
 	}),
 	downloadPlaylist: ({ playlist_metadata: m }) => answer(() => {
-		jobs = [...jobs, job({ artist: m.artist || m.title, album: m.title, year: m.year, genre: 'Classical', titles: m.songs.map((s) => s.title) })];
+		const next = job({ artist: m.artist || m.title, album: m.title, year: m.year, genre: 'Classical', titles: m.songs.map((s) => s.title) });
+		next.added = true;
+		jobs = [...jobs, next];
 		return { success: true, added: m.songs.length, total: m.songs.length };
 	}),
 	cancelJob: (id) => answer(() => {
@@ -193,14 +207,14 @@ export const api = {
 			has_album_cover: true, cover_files: ['cover.jpg'], file: { name: `${s.file}.mp3`, size_mb: 8.4 }
 		};
 	}),
-	saveSongMeta: (path, tags) => answer(() => { const s = find(path); s.tags = { ...s.tags, ...tags }; return { success: true }; }),
+	saveSongMeta: (path, tags) => answer(() => { const s = find(path); filling(s, () => { s.tags = { ...s.tags, ...tags }; }); return { success: true }; }),
 	saveAlbumTags: (folder, { album, ...tags }) => answer(() => {
 		const [artist, old] = folder.split('/');
 		const name = album ? clean(album) : old;
 		if (name !== old && albumsOf(artist).includes(name)) fail('Un album porte déjà ce nom');
 		if (name !== old && !covers.has(folder)) covers.set(`${artist}/${name}`, cover(old));
 		const hit = songs.filter((s) => folderOf(s) === folder);
-		for (const s of hit) { s.album = name; s.tags = { ...s.tags, ...tags, ...(album ? { album } : {}) }; }
+		if (hit.length) filling(hit[0], () => { for (const s of hit) { s.album = name; s.tags = { ...s.tags, ...tags, ...(album ? { album } : {}) }; } });
 		if (covers.has(folder) && name !== old) covers.set(`${artist}/${name}`, covers.get(folder));
 		return { success: true, path: `${artist}/${name}`, updated: hit.length, errors: [] };
 	}),
@@ -232,7 +246,7 @@ export const api = {
 		return { success: true, albums, artist_warnings: [], total_recommendations: albums.reduce((n, a) => n + a.recommendations.length, 0) };
 	}, 1200),
 	auditApply: (changes) => answer(() => {
-		for (const c of changes) { const s = find(c.path); s.tags = { ...s.tags, [c.field]: c.value }; }
+		for (const c of changes) { const s = find(c.path); filling(s, () => { s.tags = { ...s.tags, [c.field]: c.value }; }); }
 		return { success: true, applied: changes.length, errors: [] };
 	})
 };

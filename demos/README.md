@@ -1,7 +1,8 @@
 # Démos de rev0auth et SongSurf
 
-Les pages `/projets/rev0auth` et `/projets/songsurf` montrent les vraies interfaces, avec un
-faux serveur dans le navigateur. Aucun appel ne part vers les vrais services.
+Sous la page `/projets/infra`, une fenêtre montre les vraies interfaces, avec un faux serveur
+dans le navigateur. Les démos préviennent la page quand une quête est faite (`quest()` dans
+`shared/boot.js`, liste dans `src/lib/content/quests.ts`). Aucun appel ne part vers les vrais services.
 
 ```bash
 node demos/build.mjs            # les deux, environ 30 s
@@ -17,5 +18,5 @@ Ce résultat est commité : ni la CI ni le NAS n'ont à le reconstruire.
 - `songsurf/src/lib/api.js` : faux serveur, file de téléchargement simulée.
 - `songsurf/src/demo/music.js` : les titres, seulement des œuvres du domaine public.
 
-**Mettre à jour** : changer `commit`, relancer le script, regarder les deux pages. Si le code
+**Mettre à jour** : changer `commit`, relancer le script, refaire les six quêtes. Si le code
 d'origine a trop bougé, le script s'arrête et dit quel remplacement ne tient plus.

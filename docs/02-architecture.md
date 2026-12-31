@@ -53,7 +53,8 @@ Visiteur ──HTTPS──▶ VPS (reverse proxy, TLS)
   « dernière mise en ligne » = date du build. `/api/github` ne renvoie que des nombres.
 - Démos rev0auth et SongSurf (PF-41) : les vraies interfaces à une version figée, avec un faux
   serveur dans le navigateur, construites par `demos/build.mjs` dans `static/demo/` (voir
-  `demos/README.md`). Affichées en iframe, même origine.
+  `demos/README.md`). Affichées en iframe, même origine, sous la page Infra avec six
+  quêtes (PF-42) ; les anciennes pages rev0auth et SongSurf y renvoient.
 
 ## Points d'évolution anticipés
 - **Fusion** dans le site unifié rev0auth (après la phase 3 de Collapse) : la

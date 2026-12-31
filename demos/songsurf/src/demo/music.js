@@ -2,8 +2,8 @@
 // téléchargé ni joué, il n'y a que des titres.
 export const LIBRARY = [
 	{ artist: 'Erik Satie', album: 'Gymnopédies', year: '1888', genre: 'Classical', titles: ['Gymnopédie n° 1', 'Gymnopédie n° 2', 'Gymnopédie n° 3'] },
-	// Sans année ni genre : de quoi essayer « À remplir »
-	{ artist: 'Erik Satie', album: 'Gnossiennes', year: '', genre: '', titles: ['Gnossienne n° 1', 'Gnossienne n° 2', 'Gnossienne n° 3'] },
+	// Sans année : de quoi essayer « À remplir », en un seul champ
+	{ artist: 'Erik Satie', album: 'Gnossiennes', year: '', genre: 'Classical', titles: ['Gnossienne n° 1', 'Gnossienne n° 2', 'Gnossienne n° 3'] },
 	{ artist: 'Claude Debussy', album: 'Suite bergamasque', year: '1905', genre: 'Classical', titles: ['Prélude', 'Menuet', 'Clair de lune', 'Passepied'] },
 	{ artist: 'Claude Debussy', album: 'Deux arabesques', year: '1891', genre: 'Classical', titles: ['Première arabesque', 'Deuxième arabesque'] },
 	{ artist: 'Frédéric Chopin', album: 'Nocturnes, op. 9', year: '1832', genre: 'Classical', titles: ['Nocturne n° 1', 'Nocturne n° 2', 'Nocturne n° 3'] },
@@ -28,7 +28,7 @@ export const SAMPLES = [
 ];
 
 /** Ce que « Vérifier avec iTunes » retrouve pour l'album incomplet. */
-export const FOUND = { Gnossiennes: { year: '1893', genre: 'Classical' } };
+export const FOUND = { Gnossiennes: { year: '1893' } };
 
 // ── Pochettes dessinées ──
 const C = { ink: '#1C1A1B', turq: '#00CFC1', rose: '#E8B7C4', ocre: '#E3B262', cream: '#F6F1E7', night: '#24304A', green: '#7FB69A', red: '#D9694F' };

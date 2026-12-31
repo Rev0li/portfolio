@@ -16,8 +16,8 @@ for (const type of ['pointerdown', 'click', 'auxclick', 'contextmenu']) window.a
 if (window.top === window) {
 	const bar = document.createElement('p');
 	bar.className = 'demo-bar';
-	bar.innerHTML = 'Démo, tout est inventé. <a class="rv-ulink" href="/#projets" data-out>Retour au portfolio</a>';
-	bar.querySelector('a').addEventListener('click', (e) => { e.preventDefault(); location.href = '/#projets'; });
+	bar.innerHTML = 'Démo, tout est inventé. <a class="rv-ulink" href="/projets/infra#essayer" data-out>Retour au portfolio</a>';
+	bar.querySelector('a').addEventListener('click', (e) => { e.preventDefault(); location.href = '/projets/infra#essayer'; });
 	bar.style.cssText = 'margin:0;padding:10px 16px;text-align:center;font-size:14px;background:var(--rv-panel);color:var(--rv-ink)';
 	document.body.prepend(bar);
 }
@@ -30,6 +30,11 @@ else {
 		document.cookie = `rv_theme=${root.dataset.theme}; Path=/; SameSite=Lax${shared}`;
 		document.dispatchEvent(new Event('visibilitychange'));
 	}).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+}
+
+/** Prévient la page Infra qu'une quête est faite (src/lib/content/quests.ts). */
+export function quest(name) {
+	if (window.top !== window) window.parent.postMessage({ quest: name.replace('quest-', '') }, location.origin);
 }
 
 export const wait = (ms) => new Promise((r) => setTimeout(r, ms));
