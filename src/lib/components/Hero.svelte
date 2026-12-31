@@ -53,6 +53,7 @@
 	<div class="middle">
 		<div class="name-col">
 			<ScrambleName id="h-hero" text={hero.name} label={hero.nameLabel} />
+			<p class="seeking">{hero.seeking}</p>
 			<p class="tagline rv-mono rv-muted">{hero.tagline}</p>
 			<div class="cta">
 				<a class="rv-pill big gel" href={hero.demo.href}>{hero.demo.label} <span aria-hidden="true">→</span></a>
@@ -109,6 +110,7 @@
 	}
 	.middle { flex: 1; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 32px; }
 	.name-col { flex: 1 1 520px; display: flex; flex-direction: column; gap: 26px; }
+	.seeking { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
 	.tagline { margin: 0; font-size: 16px; line-height: 1.5; letter-spacing: .02em; }
 	.cta { display: flex; flex-wrap: wrap; gap: 12px 16px; margin-top: 8px; }
 	.middle :global(.moi) { flex: 0 0 clamp(210px, 42vh, 420px); }
@@ -154,6 +156,7 @@
 		.hero { justify-content: flex-start; gap: 22px; padding-top: 24px; padding-bottom: 16px; }
 		.middle { flex: none; flex-direction: column; align-items: stretch; gap: 14px; }
 		.name-col { flex: none; gap: 14px; }
+		.seeking { font-size: 18px; }
 		.tagline { font-size: 14px; letter-spacing: 0; }
 		.cta { flex-direction: column; margin-top: 0; }
 		.cta a { justify-content: center; }

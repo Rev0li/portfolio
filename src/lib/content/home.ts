@@ -7,6 +7,8 @@ import { guide } from './cicd';
 
 export const hero = {
 	tagline: 'Samouraï des fourneaux, devenu sensei de la prod.',
+	/** ce que je cherche, visible dès le premier écran */
+	seeking: 'CDI ou CDD à Lyon, dès mars 2027',
 	name: 'Ingénieur\nDevOps & IA',
 	nameLabel: 'Ingénieur DevOps et IA',
 	avatarAlt: 'Portrait d’Oliver Kientzler',
@@ -99,7 +101,7 @@ export const history = {
 	number: '[ 02 ]',
 	title: ['Du coup de feu', 'au déploiement'],
 	levels: [
-		{ tag: 'LV.1', years: '2010 — 2020', title: 'Cuisinier', text: ' pendant dix ans, j’ai appris en plein coup de feu : la mise en place fait tout, un plat raté ne sort pas.', color: 'var(--rv-ocre)' },
+		{ tag: 'LV.1', years: '2011 — 2022', title: 'Cuisinier', text: ' pendant dix ans, j’ai appris en plein coup de feu : la mise en place fait tout, un plat raté ne sort pas.', color: 'var(--rv-ocre)' },
 		{ tag: 'LV.2', years: '2020 — 2024', title: 'Entrepreneur', text: ', j’ai lancé seul vidéo, e-commerce et sites web. Lancer, c’est facile. Faire tenir, beaucoup moins.', color: 'var(--rv-rose)' },
 		{ tag: 'LV.3', years: '2024 — 2026', title: '42 Lyon', text: ', sans profs : apprendre des autres, se gérer seul, et relire le code d’un pair avec un œil critique mais constructif.', color: 'var(--rv-violet)' },
 		{ tag: 'LV.MAX', years: '2026 — maintenant', title: 'Aujourd’hui', text: ', les commandes sont devenues des déploiements, la mise en place un pipeline, et le plat une idée servie en production, sécurisée.', color: 'var(--rv-turq)', current: true }
