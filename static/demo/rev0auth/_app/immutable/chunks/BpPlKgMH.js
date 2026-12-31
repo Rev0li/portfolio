@@ -1,0 +1,1 @@
+import{t as e}from"./88OxRHBt.js";import{c as t}from"./Bud-xBhC.js";var n={get url(){return t(e.url)},get state(){return e.state},get data(){return e.data},get params(){return e.params},get status(){return e.status},get error(){return e.error}};export{n as t};

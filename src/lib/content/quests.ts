@@ -14,7 +14,7 @@ export type Quest = {
 
 export const quests: readonly Quest[] = [
 	{ id: 'login', title: 'Passe la porte', hint: 'Le compte est déjà rempli : clique sur « Se connecter ».', fact: 'rev0auth vérifie le mot de passe avec Argon2. Une seule session ouvre ensuite tous les services.' },
-	{ id: 'request', title: 'Demande un film', hint: 'Dans « Mon espace », écris un titre, puis « Demander ».', fact: 'La demande arrive chez l’admin. Les autres membres la voient, sans ton nom.' },
+	{ id: 'request', title: 'Fais une demande', hint: 'Dans « Mon espace », écris ce qu’il te faut, puis « Demander ».', fact: 'La demande arrive chez l’admin. Les autres membres la voient, sans ton nom.' },
 	{ id: 'console', title: 'Entre dans la console', hint: 'Clique sur ton avatar, puis « Console ».', fact: 'Le rôle admin ne suffit pas : en vrai, il faut aussi le réseau privé et une clé physique.' },
 	{ id: 'songsurf', title: 'Ouvre SongSurf', hint: 'Dans la barre du haut, juste à côté de « Mon espace ».', fact: 'Aucun mot de passe à retaper : Caddy a demandé à rev0auth si tu pouvais entrer.' },
 	{ id: 'download', title: 'Télécharge un morceau', hint: '« Coller le lien copié », puis « Ajouter ». Attends la fin de la barre.', fact: 'En vrai, le NAS range le fichier par artiste et album, et Jellyfin le reconnaît aussitôt.' },

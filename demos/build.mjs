@@ -43,6 +43,13 @@ const APPS = {
 			['src/routes/japprends/dashboard/MembersTab.svelte', '`${avatarBase}${encodeURIComponent(pseudo)}`', 'demoAvatar(pseudo)'],
 			['src/routes/japprends/songsurf-activity/+page.svelte', 'src="/members/avatar/{m.pseudo}"', 'src={demoAvatar(m.pseudo)}'],
 			['src/routes/home/friend/+page.svelte', "'/favicon.png'", "'/demo/rev0auth/favicon.png'"],
+			// Textes neutres : la démo est publique, l'espace membre d'origine parle à des proches
+			['src/routes/home/friend/+page.svelte', `<a class="rv-ulink" href={JELLYFIN_URL} target="_blank" rel="noopener">Jellyfin</a> est en ligne, pour regarder films et séries.
+        Notre téléchargeur de musique aussi : {#if data.songsurfUrl}<a class="rv-ulink" href={data.songsurfUrl}>SongSurf</a>{:else}SongSurf{/if}.`, 'Ton espace membre : tes services et tes demandes, au même endroit.'],
+			['src/routes/home/friend/+page.svelte', 'Envie d’un film ou d’une série ?', 'Besoin de quelque chose ?'],
+			['src/routes/home/friend/+page.svelte', `Et si tu as besoin de quelque chose, n’hésite pas à l’écrire : un service, un coup de main,
+            ou un petit outil que je peux te développer.`, 'Un service, un coup de main ou un petit outil à développer : écris-le ici.'],
+			['src/routes/home/friend/+page.svelte', 'Un film, un coup de main…', 'Un outil, un coup de main…'],
 			// Pas de lien dans les cartes de la console : SongSurf s'ouvre par l'onglet du haut
 			['src/routes/japprends/+page.svelte', '{#if s.url}<a class="rv-pill sm" href={s.url} target="_blank" rel="noopener" aria-label="Ouvrir {s.name}">Ouvrir</a>{/if}', ''],
 			// Les visiteurs de la démo n'ont rien à faire sur mon vrai Jellyfin
