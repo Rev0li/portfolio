@@ -48,7 +48,7 @@
 	<header>
 		<div>
 			<h2 id="h-echange">{t.title}</h2>
-			<p class="rv-muted">{t.line}</p>
+			<p class="rv-muted">{t.line} <a class="rv-ulink" href={t.result.href}>{t.result.label} <span aria-hidden="true">→</span></a></p>
 		</div>
 		<button type="button" class="x" aria-label={t.close} onclick={close}>
 			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
@@ -68,7 +68,8 @@
 	header { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; border-bottom: var(--rv-line-w) solid var(--rv-line); }
 	header div { flex: 1; min-width: 0; }
 	h2 { margin: 0; font-size: 18px; line-height: 1.15; font-weight: 800; letter-spacing: -.02em; }
-	header p { margin: 2px 0 0; font-size: 14px; }
+	header p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; margin: 0; font-size: 14px; }
+	header a { padding: 5px 0 3px; color: var(--rv-ink); }
 	.x { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: var(--rv-line-w) solid var(--rv-line); border-radius: 50%; background: transparent; color: var(--rv-ink); cursor: pointer; }
 	.x:hover { border-color: var(--rv-ink); background: color-mix(in oklab, var(--rv-turq) 18%, transparent); }
 	.x svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }

@@ -54,7 +54,10 @@
 		<div class="name-col">
 			<ScrambleName id="h-hero" text={hero.name} label={hero.nameLabel} />
 			<p class="tagline rv-mono rv-muted">{hero.tagline}</p>
-			<a class="rv-pill big gel cta" href="#projets">{hero.discover} <span class="rv-bob" aria-hidden="true">↓</span></a>
+			<div class="cta">
+				<a class="rv-pill big gel" href={hero.demo.href}>{hero.demo.label} <span aria-hidden="true">→</span></a>
+				<a class="rv-pill big" href="#projets">{hero.discover} <span class="rv-bob" aria-hidden="true">↓</span></a>
+			</div>
 		</div>
 		<Window title="moi.jpg" class="moi">
 			<div class="pic">
@@ -107,7 +110,7 @@
 	.middle { flex: 1; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 32px; }
 	.name-col { flex: 1 1 520px; display: flex; flex-direction: column; gap: 26px; }
 	.tagline { margin: 0; font-size: 16px; line-height: 1.5; letter-spacing: .02em; }
-	.cta { align-self: flex-start; margin-top: 8px; }
+	.cta { display: flex; flex-wrap: wrap; gap: 12px 16px; margin-top: 8px; }
 	.middle :global(.moi) { flex: 0 0 clamp(210px, 42vh, 420px); }
 	/* Infobulle plus large que la fenêtre : décalée pour ne pas élargir la page */
 	.middle :global(.moi .rv-win-tip) { left: calc(50% - 40px); }
@@ -152,7 +155,8 @@
 		.middle { flex: none; flex-direction: column; align-items: stretch; gap: 14px; }
 		.name-col { flex: none; gap: 14px; }
 		.tagline { font-size: 14px; letter-spacing: 0; }
-		.cta { align-self: stretch; justify-content: center; margin-top: 0; }
+		.cta { flex-direction: column; margin-top: 0; }
+		.cta a { justify-content: center; }
 		.middle :global(.moi) { flex: none; width: 228px; align-self: flex-end; margin-top: 8px; }
 		.bottom { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 22px; padding-top: 20px; }
 		.statement { font-size: 22px; letter-spacing: -.02em; }

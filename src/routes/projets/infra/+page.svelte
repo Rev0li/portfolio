@@ -25,9 +25,12 @@
 			<h1>{t.title}<span class="rv-sr"> — {t.heading}</span></h1>
 			<p>{t.line}</p>
 		</div>
-		<div class="seg" role="group" aria-label={t.faces.label}>
-			<button type="button" aria-pressed={face === 'demo'} onclick={() => (face = 'demo')}>{t.faces.demo}</button>
-			<button type="button" aria-pressed={face === 'sheet'} onclick={() => (face = 'sheet')}>{t.faces.sheet}</button>
+		<div class="acts">
+			<a class="rv-pill gel" href="#essayer">{t.try} <span class="rv-bob" aria-hidden="true">↓</span></a>
+			<div class="seg" role="group" aria-label={t.faces.label}>
+				<button type="button" aria-pressed={face === 'demo'} onclick={() => (face = 'demo')}>{t.faces.demo}</button>
+				<button type="button" aria-pressed={face === 'sheet'} onclick={() => (face = 'sheet')}>{t.faces.sheet}</button>
+			</div>
 		</div>
 	</div>
 
@@ -51,6 +54,7 @@
 	.head > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; }
 	h1 { margin: 0; font-size: 44px; line-height: 1; font-weight: 800; letter-spacing: -.04em; }
 	.head p { margin: 0; font-size: var(--rv-text-lg); letter-spacing: -.01em; }
+	.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
 	.seg { display: inline-flex; padding: 3px; border: var(--rv-line-w) solid var(--rv-ink); border-radius: 999px; background: var(--rv-surface); box-shadow: 2px 2px 0 var(--rv-hard); }
 	.seg button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: transparent; color: var(--rv-ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
 	.seg button:hover { background: color-mix(in oklab, var(--rv-turq) 18%, transparent); }

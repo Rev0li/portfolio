@@ -10,6 +10,8 @@ export const hero = {
 	avatarAlt: 'Portrait d’Oliver Kientzler',
 	github: 'GitHub',
 	statement: ['Un site qui marche le jour J, c’est facile.', 'Qu’il marche encore dans un an, c’est mon métier.'],
+	/** action principale du site : la démo guidée de la page Infra */
+	demo: { label: 'Essayer ma plateforme', href: '/projets/infra#essayer' },
 	discover: 'Voir mes projets'
 } as const;
 
@@ -116,7 +118,7 @@ export type Project = {
 	solution: string;
 	href: string;
 	cta: string;
-	/** pièces du projet qui ont leur propre démo */
+	/** autres pages du projet */
 	parts?: readonly { label: string; href: string }[];
 };
 
@@ -129,9 +131,9 @@ export const projects = {
 	listLabel: 'Projets, par ordre d’importance',
 	problemLabel: 'Le problème',
 	solutionLabel: 'Ma solution',
-	partsLabel: 'À essayer aussi',
+	partsLabel: 'À voir aussi',
 	items: [
-		{ n: '01', preview: 'infra', name: 'Ma plateforme', app: 'plateforme.app', kind: 'Projet perso · en service', problem: 'Ouvrir mes services au monde, sans ouvrir ma maison.', solution: 'Une seule entrée publique, une seule connexion, et un tunnel chiffré jusqu’à la maison. Ce site passe par là.', href: '/projets/infra', cta: 'Suivre une demande', parts: [{ label: 'La porte : rev0auth', href: '/projets/infra#essayer' }, { label: 'La musique : SongSurf', href: '/projets/infra#songsurf' }] },
+		{ n: '01', preview: 'infra', name: 'Ma plateforme', app: 'plateforme.app', kind: 'Projet perso · en service', problem: 'Ouvrir mes services au monde, sans ouvrir ma maison.', solution: 'Une seule entrée publique, une seule connexion, et un tunnel chiffré jusqu’à la maison. Ce site passe par là.', href: '/projets/infra#essayer', cta: 'Essayer la démo', parts: [{ label: 'Suivre une demande', href: '/projets/infra' }] },
 		{ n: '02', preview: 'cicd', name: 'Pipeline CI/CD', app: 'pipeline.app', kind: 'Projet pro · en entreprise', problem: 'Livrer une appli métier critique, sans mise en prod à la main.', solution: 'Un pipeline de sept étapes, de Git à Kubernetes. Les secrets restent dans Vault, jamais dans le code.', href: '/projets/cicd', cta: 'Voir le cas d’étude' },
 		{ n: '03', preview: 'ai', name: 'Atelier IA', app: 'atelier.app', kind: 'Au quotidien', problem: 'Aller vite avec l’IA, sans perdre la main.', solution: 'Je parle, elle propose, je tranche. Mes outils gardent la mémoire et posent les limites.', href: '/projets/ia', cta: 'Visiter l’atelier' }
 	] satisfies Project[] as readonly Project[],
