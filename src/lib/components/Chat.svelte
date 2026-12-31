@@ -1,11 +1,10 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
 	import { chat as t } from '$lib/content/ai';
-	import Window from './Window.svelte';
 
 	const ALL = t.messages.length;
 	// Tout est affiché sans JavaScript ou en animations réduites
-	let shown = $state<number>(ALL);
+	let { shown = $bindable(ALL) }: { shown?: number } = $props();
 	let typed = $state('');
 	let working = $state('');
 	let playing = $state(false);
@@ -91,7 +90,6 @@
 </script>
 
 <div class="chat">
-	<Window title={t.window}>
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
 		<div class="log" bind:this={log} role="group" aria-label={t.label} tabindex="0" onwheel={free} ontouchmove={free} onkeydown={free}>
 			<ol>
@@ -110,13 +108,12 @@
 			<p class="field" class:on={typed} bind:this={field} aria-hidden="true">{#if typed}{typed}<span class="caret"></span>{:else}{t.placeholder}{/if}</p>
 			<button type="button" class="rv-pill" onclick={() => (playing ? stop() : play())}>{playing ? t.all : t.replay}</button>
 		</div>
-	</Window>
 </div>
 
 <style>
 	p { margin: 0; }
-	/* le bouton sous le chat doit rester visible dès l'arrivée */
-	.log { box-sizing: border-box; height: clamp(320px, calc(100svh - 352px), 608px); overflow-y: auto; padding: 24px clamp(14px, 2.4vw, 32px); }
+	.chat { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+	.log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 24px max(14px, calc((100% - 820px) / 2)); }
 	.log:focus-visible { outline: 2px solid var(--rv-turq-ink); outline-offset: -4px; }
 	ol { display: flex; flex-direction: column; gap: 18px; margin: 0; padding: 0; list-style: none; }
 	li { display: flex; flex-direction: column; gap: 8px; max-width: min(85%, 34em); animation: show .35s ease both; }
@@ -133,7 +130,7 @@
 	.dots i:nth-child(2) { animation-delay: .15s; }
 	.dots i:nth-child(3) { animation-delay: .3s; }
 
-	.bar { display: flex; align-items: center; gap: 12px; padding: 12px; border-top: var(--rv-line-w) solid var(--rv-line); }
+	.bar { display: flex; align-items: center; gap: 12px; padding: 12px max(14px, calc((100% - 820px) / 2)); border-top: var(--rv-line-w) solid var(--rv-line); }
 	.field { flex: 1; min-width: 0; box-sizing: border-box; height: 44px; padding: 10px 14px; overflow: hidden; white-space: nowrap; border-radius: var(--rv-radius-md); background: var(--rv-bg); color: var(--rv-muted); font-size: 16px; line-height: 1.5; }
 	.field.on { color: var(--rv-ink); }
 	.caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 2px; vertical-align: -.2em; background: var(--rv-ink); }
@@ -141,9 +138,8 @@
 
 	@keyframes show { from { opacity: 0; transform: translateY(8px); } }
 	@keyframes beat { 50% { opacity: .25; } }
-	@media (max-width: 1023px) { .log { height: clamp(300px, calc(100svh - 520px), 608px); } }
 	@media (max-width: 760px) {
-		.log { height: clamp(210px, calc(100svh - 440px), 528px); padding-block: 14px; }
+		.log { padding-block: 16px; }
 		li { max-width: 92%; }
 		li p { font-size: 16px; }
 	}
