@@ -1,0 +1,1 @@
+import{C as e,Ct as t,h as n,wt as r}from"../chunks/D4Y39FjB.js";import"../chunks/B-vU34h_.js";import{r as i}from"../chunks/P1W4EcFv.js";function a(a,o){r(o,!1),n(()=>i(`/library`,{replaceState:!0})),e(),t()}export{a as component};
