@@ -66,7 +66,17 @@ const APPS = {
 		edits: [
 			['src/lib/components/shell/TopBar.svelte', "URL.canParse($user?.home_url) && pseudo ? new URL(`/members/avatar/${encodeURIComponent(pseudo)}`, $user.home_url).href : null", 'pseudo ? demoAvatar(pseudo) : null'],
 			['src/lib/components/shell/TopBar.svelte', "$user?.home_url || '/logout'", "'/demo/rev0auth/home/friend'"],
-			['src/routes/+layout.svelte', 'href="/fonts/', 'href="/demo/songsurf/fonts/']
+			['src/routes/+layout.svelte', 'href="/fonts/', 'href="/demo/songsurf/fonts/'],
+			// Démo publique : une bibliothèque libre de droits, aucun service réel nommé
+			[`src/lib/components/add/AddForm.svelte`, `copie d\\'abord le lien dans YouTube Music.`, `copie d\\'abord le lien d\\'un morceau.`],
+			[`src/lib/components/add/AddForm.svelte`, `aria-label="Lien YouTube Music"`, `aria-label="Lien du morceau"`],
+			[`src/lib/components/add/AddForm.svelte`, `Il doit venir de <b>music.youtube.com</b> :`, `Il doit venir de la <b>bibliothèque libre de droits</b> :`],
+			[`src/lib/components/sheets/ExtensionSheet.svelte`, `puis recharge YouTube Music.`, `puis recharge la page.`],
+			[`src/lib/components/sheets/ExtensionSheet.svelte`, `<b>Ouvre YouTube Music</b> :`, `<b>Ouvre la bibliothèque</b> :`],
+			[`src/lib/components/sheets/ExtensionSheet.svelte`, `À chaque ajout, l'extension envoie ta connexion YouTube (cookies) au serveur de SongSurf. Il s'en sert pour télécharger tes titres.`, `À chaque ajout, l'extension prévient le serveur de SongSurf.`],
+			[`src/routes/+page.svelte`, `Colle un lien YouTube Music : titre`, `Colle un lien de la bibliothèque libre de droits : titre`],
+			[`src/routes/+page.svelte`, `Ouvre YouTube Music et choisis`, `Ouvre la bibliothèque libre de droits et choisis`],
+			[`src/routes/+page.svelte`, `directement depuis YouTube Music.`, `directement depuis la bibliothèque.`]
 		]
 	}
 };

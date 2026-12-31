@@ -26,6 +26,10 @@ describe('démos construites', () => {
 		expect(code).not.toContain('fonts.googleapis.com');
 	});
 
+	it.each(Object.values(demo.starts))('%s ne parle ni de YouTube, ni de films, ni de téléchargeur', (src) => {
+		expect(built(`static${src}`).filter((code) => /youtu|films|un film|téléchargeur/i.test(code))).toEqual([]);
+	});
+
 	it('chaque quête peut être cochée par une démo', () => {
 		const code = Object.values(demo.starts).flatMap((src) => built(`static${src}`)).join('\n');
 		for (const { id } of quests) expect(code, id).toMatch(new RegExp(`quest-${id}\\b`));

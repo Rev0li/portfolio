@@ -19,12 +19,12 @@ export const RUNNING = {
 
 /** Ce que colle le bouton « Coller le lien copié », à tour de rôle. */
 export const SAMPLES = [
-	{ url: 'https://music.youtube.com/watch?v=demo-bolero', artist: 'Maurice Ravel', album: 'Boléro', year: '1928', genre: 'Classical', titles: ['Boléro'] },
+	{ url: 'https://musique-libre.example/titre/bolero', artist: 'Maurice Ravel', album: 'Boléro', year: '1928', genre: 'Classical', titles: ['Boléro'] },
 	{
-		url: 'https://music.youtube.com/playlist?list=demo-carnaval', artist: 'Camille Saint-Saëns', album: 'Le Carnaval des animaux', year: '1886', genre: 'Classical',
+		url: 'https://musique-libre.example/album/carnaval', artist: 'Camille Saint-Saëns', album: 'Le Carnaval des animaux', year: '1886', genre: 'Classical',
 		titles: ['Marche royale du lion', 'Poules et coqs', 'Hémiones', 'Tortues', 'L’Éléphant', 'Kangourous', 'Aquarium', 'Personnages à longues oreilles', 'Le Coucou au fond des bois', 'Volière', 'Pianistes', 'Fossiles', 'Le Cygne', 'Finale']
 	},
-	{ url: 'https://music.youtube.com/watch?v=demo-peer-gynt', artist: 'Edvard Grieg', album: 'Peer Gynt', year: '1876', genre: 'Classical', titles: ['Au matin'] }
+	{ url: 'https://musique-libre.example/titre/peer-gynt', artist: 'Edvard Grieg', album: 'Peer Gynt', year: '1876', genre: 'Classical', titles: ['Au matin'] }
 ];
 
 /** Ce que « Vérifier avec iTunes » retrouve pour l'album incomplet. */
