@@ -16,7 +16,7 @@ Le rempart anti scope-creep. Si une demande tombe dans les non-goals, on dit non
 - CI GitHub Actions + déploiement Docker sur le NAS.
 
 ## Non-goals (hors scope, assumé)
-- **Démo SongSurf interactive / bac à sable** : pour l'instant (après SongSurf V1 + rôle `demo`).
+- **Vraie instance publique de SongSurf** : la démo (PF-41) simule tout dans le navigateur.
 - **Fusion dans rev0auth** et domaine pro : pour l'instant (après la phase 3).
 - **Faux bureau interactif** (fenêtres déplaçables) : jamais en v1 (ADR-003).
 - **Blog, articles, CMS** : pour l'instant.

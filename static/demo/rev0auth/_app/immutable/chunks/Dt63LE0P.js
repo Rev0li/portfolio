@@ -1,0 +1,1 @@
+import{t as e}from"./BEXDI7Kx.js";var t=async()=>(await e(2200),{demo:!0}),n=t;export{n,t};

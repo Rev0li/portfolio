@@ -51,10 +51,11 @@ Visiteur ──HTTPS──▶ VPS (reverse proxy, TLS)
 - Prod derrière le Caddy du VPS : `ORIGIN` posé dans `docker-compose.yml`.
 - Chiffres GitHub (PF-37) : API de recherche, sans jeton, dépôts publics seulement, cache 10 min ;
   « dernière mise en ligne » = date du build. `/api/github` ne renvoie que des nombres.
+- Démos rev0auth et SongSurf (PF-41) : les vraies interfaces à une version figée, avec un faux
+  serveur dans le navigateur, construites par `demos/build.mjs` dans `static/demo/` (voir
+  `demos/README.md`). Affichées en iframe, même origine.
 
 ## Points d'évolution anticipés
 - **Fusion** dans le site unifié rev0auth (après la phase 3 de Collapse) : la
   page devient `/`, le login membre passe sur `/login`.
 - Domaine pro au moment de la fusion.
-- Vitrine SongSurf interactive (« la run », billet d'accès, voir
-  `~/dev/projets/SongSurf/docs/VITRINE_IDEAS.md`) quand SongSurf V1 + rôle `demo` existeront.

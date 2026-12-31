@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex" />
+<script>(function(){var t;try{t=parent.document.documentElement.dataset.theme||localStorage.getItem('rv-theme')}catch(e){}
+if(t)document.cookie='rv_theme='+t+'; Path=/; SameSite=Lax'+(location.protocol==='https:'?'; Domain='+location.hostname+'; Secure':'')})()</script>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+	<link rel="icon" href="/demo/songsurf/favicon.svg" type="image/svg+xml" />
+	<!-- Webapp installable (écran d'accueil) : manifeste + icônes + ouverture plein écran.
+	     use-credentials : sans cookie du portail, Caddy refuserait le manifeste (401). -->
+	<meta name="mobile-web-app-capable" content="yes" />
+	<meta name="apple-mobile-web-app-capable" content="yes" />
+	<meta name="apple-mobile-web-app-title" content="SongSurf" />
+	<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+	<meta name="theme-color" content="#EEECE8" />
+	<!-- Thème posé avant le rendu (anti-flash) : data-theme est lu par rv-tokens. Cookie partagé
+	     avec le portail (SSF-21), sinon l'ancien réglage de SongSurf, sinon celui du système. -->
+	<script>(function(){var c=document.cookie.match(/(?:^|; )rv_theme=(dark|light)/),o=null;try{o=localStorage.getItem('theme')}catch{}var t=c?c[1]:o||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;if(t==='dark')document.querySelector('meta[name=theme-color]').content='#121113'})()</script>
+	<!-- MyCss v1.5.0 (version figée) : tokens, socle de page, composants. Même version que le portail -->
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.9.0/dist/rv-tokens.css" />
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.9.0/dist/rv-base.css" />
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Rev0li/MyCss@v1.9.0/dist/rv-components.css" />
+	<!-- Polices MyCss : Schibsted Grotesk (texte), Pixelify Sans (barres de fenêtre), JetBrains Mono (étiquettes) -->
+	<link href="/demo/songsurf/_app/immutable/entry/start.Bd326Yv8.js" rel="modulepreload">
+		<link href="/demo/songsurf/_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
+		<link href="/demo/songsurf/_app/immutable/chunks/R788qrqa.js" rel="modulepreload">
+		<link href="/demo/songsurf/_app/immutable/chunks/DMPpnNcw.js" rel="modulepreload">
+		<link href="/demo/songsurf/_app/immutable/chunks/DCbiFsMd.js" rel="modulepreload">
+		<link href="/demo/songsurf/_app/immutable/chunks/D4Y39FjB.js" rel="modulepreload">
+		<link href="/demo/songsurf/_app/immutable/entry/app.CYJshF3x.js" rel="modulepreload">
+		<link href="/demo/songsurf/_app/immutable/nodes/0.8vPDrvX6.js" rel="modulepreload">
+		<link href="/demo/songsurf/_app/immutable/chunks/Dy40lJBO.js" rel="modulepreload">
+		<link href="/demo/songsurf/_app/immutable/chunks/P1W4EcFv.js" rel="modulepreload">
+		<link href="/demo/songsurf/_app/immutable/chunks/CndKPKwo.js" rel="modulepreload">
+		<link href="/demo/songsurf/_app/immutable/chunks/B-vU34h_.js" rel="modulepreload">
+		<link href="/demo/songsurf/_app/immutable/chunks/CPSeXqQh.js" rel="modulepreload">
+		<link href="/demo/songsurf/_app/immutable/chunks/DIAT_MQV.js" rel="modulepreload">
+		
+		<link href="/demo/songsurf/_app/immutable/assets/sheets.DCFfQZGt.css" rel="stylesheet">
+		<link href="/demo/songsurf/_app/immutable/assets/0.CuLH9CPf.css" rel="stylesheet">
+</head>
+<body data-sveltekit-preload-data="off">
+	<div>
+			<script>
+				{
+					__sveltekit_tb6z3p = {
+						base: "/demo/songsurf",
+						version: "1798718024438",
+						assets: "/demo/songsurf"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					import("/demo/songsurf/_app/immutable/entry/start.Bd326Yv8.js").then(async (kit) => {
+						kit.init(__sveltekit_tb6z3p);
+						const app = await import("/demo/songsurf/_app/immutable/entry/app.CYJshF3x.js");
+						kit.start(app, element);
+					});
+				}
+			</script>
+		</div>
+</body>
+</html>

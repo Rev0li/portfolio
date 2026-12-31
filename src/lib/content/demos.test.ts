@@ -1,7 +1,6 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { frequency, LOOP_SECONDS, notes } from '../tune';
-import { authDemo, authSteps, logUntil, otherPages, pages, songDemo, songSteps } from './demos';
+import { authDemo, otherPages, pages, songDemo } from './demos';
 import { projects } from './home';
 
 const routeExists = (href: string) => existsSync(`src/routes${href}/+page.svelte`);
@@ -16,20 +15,13 @@ describe('pages projet', () => {
 	});
 });
 
-describe('journal des démos', () => {
-	it('ne montre que les étapes déjà franchies', () => {
-		expect(logUntil(authSteps, authDemo.log, 'login')).toEqual([authDemo.log.login]);
-		expect(logUntil(authSteps, authDemo.log, 'denied')).toHaveLength(3);
-		expect(logUntil(songSteps, songDemo.log, 'listen')).toHaveLength(songSteps.length);
-	});
-});
+describe('démos construites', () => {
+	const built = (dir: string) => readdirSync(dir, { recursive: true, withFileTypes: true }).filter((f) => f.isFile() && /\.(html|js)$/.test(f.name)).map((f) => readFileSync(`${f.parentPath}/${f.name}`, 'utf8'));
 
-describe('boucle musicale', () => {
-	it('accorde le la à 440 Hz', () => expect(frequency(69)).toBe(440));
-	it('commence chaque note dans la boucle', () => {
-		for (const n of notes()) {
-			expect(n.at).toBeGreaterThanOrEqual(0);
-			expect(n.at).toBeLessThan(LOOP_SECONDS - 0.05);
-		}
+	it.each([authDemo, songDemo])('$title est là, et ne vise aucun vrai service', ({ src }) => {
+		expect(existsSync(`static${src}index.html`)).toBe(true);
+		const code = built(`static${src}`).join('\n');
+		expect(code).not.toMatch(/(songsurf|jellyfin|admin)\.rev0li\.duckdns\.org/);
+		expect(code).not.toContain('fonts.googleapis.com');
 	});
 });
