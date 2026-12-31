@@ -1,6 +1,7 @@
 // Commun aux deux démos : avatars, liens internes, rappel quand la démo est ouverte seule.
 import './fonts.css';
 import './avatar.js';
+import { guide } from './guide.js';
 import { add, outside } from './navigation.js';
 
 // Les liens des applis partent de la racine (« /library ») : on les ramène sous
@@ -30,6 +31,7 @@ else {
 		document.cookie = `rv_theme=${root.dataset.theme}; Path=/; SameSite=Lax${shared}`;
 		document.dispatchEvent(new Event('visibilitychange'));
 	}).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+	guide();
 }
 
 /** Prévient la page Infra qu'une quête est faite (src/lib/content/quests.ts). */

@@ -2,7 +2,8 @@
 
 Sous la page `/projets/infra`, une fenêtre montre les vraies interfaces, avec un faux serveur
 dans le navigateur. Les démos préviennent la page quand une quête est faite (`quest()` dans
-`shared/boot.js`, liste dans `src/lib/content/quests.ts`). Aucun appel ne part vers les vrais services.
+`shared/boot.js`, liste dans `src/lib/content/quests.ts`),
+et montrent où cliquer pour la suivante (`shared/guide.js`). Aucun appel ne part vers les vrais services.
 
 ```bash
 node demos/build.mjs            # les deux, environ 30 s

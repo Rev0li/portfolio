@@ -10,7 +10,11 @@
 	let run = $state(0);
 	let done = $state<Quest['id'][]>([]);
 
-	const current = $derived(quests.find((q) => !done.includes(q.id)));
+	// La suite de la dernière quête faite : on peut commencer directement par SongSurf
+	const current = $derived.by(() => {
+		const last = quests.findIndex((q) => q.id === done.at(-1));
+		return [...quests.slice(last + 1), ...quests].find((q) => !done.includes(q.id));
+	});
 	const learned = $derived(quests.find((q) => q.id === done.at(-1)));
 
 	function restart() {
@@ -38,7 +42,8 @@
 
 <svelte:window onmessage={heard} onhashchange={openFromHash} />
 
-<section class="try" id="essayer" aria-labelledby="h-try">
+<!-- data-quest-now : lu par la démo pour montrer où cliquer (demos/shared/guide.js) -->
+<section class="try" id="essayer" data-quest-now={current?.id} aria-labelledby="h-try">
 	<span id="songsurf" class="anchor"></span>
 	<div class="head">
 		<h2 id="h-try">{t.title}</h2>

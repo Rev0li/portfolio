@@ -43,6 +43,8 @@ const APPS = {
 			['src/routes/japprends/dashboard/MembersTab.svelte', '`${avatarBase}${encodeURIComponent(pseudo)}`', 'demoAvatar(pseudo)'],
 			['src/routes/japprends/songsurf-activity/+page.svelte', 'src="/members/avatar/{m.pseudo}"', 'src={demoAvatar(m.pseudo)}'],
 			['src/routes/home/friend/+page.svelte', "'/favicon.png'", "'/demo/rev0auth/favicon.png'"],
+			// Pas de lien dans les cartes de la console : SongSurf s'ouvre par l'onglet du haut
+			['src/routes/japprends/+page.svelte', '{#if s.url}<a class="rv-pill sm" href={s.url} target="_blank" rel="noopener" aria-label="Ouvrir {s.name}">Ouvrir</a>{/if}', ''],
 			// Les visiteurs de la démo n'ont rien à faire sur mon vrai Jellyfin
 			['src/lib/links.ts', 'https://jellyfin.rev0li.duckdns.org/', 'https://jellyfin.org/']
 		]
