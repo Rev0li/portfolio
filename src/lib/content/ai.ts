@@ -32,6 +32,7 @@ export const chat = {
 	placeholder: 'Je dicte…',
 	all: 'Tout afficher',
 	replay: 'Rejouer',
+	next: 'Voir mes outils',
 	messages: [
 		{ by: 'moi', move: 'Je dis ce qui ne va pas', text: 'La démo de SongSurf est à refaire. Personne ne va cliquer jusque-là.' },
 		{ by: 'IA', work: 'Relit la page', text: 'Je propose la vraie interface, avec un faux serveur dans le navigateur. Elle est vivante dès l’ouverture.' },

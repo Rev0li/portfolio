@@ -100,7 +100,7 @@
 						{#if m.by === 'moi'}<span class="move">{m.move}</span>{/if}
 						<p><span class="rv-sr">{m.by === 'moi' ? t.me : t.ai} : </span>{m.text}</p>
 						{#if m.by === 'IA' && m.proof}<span class="proof"><span aria-hidden="true">✓</span> {m.proof}</span>{/if}
-						{#if m.by === 'IA' && m.link}<a class="rv-pill gel" href={m.link.href}>{m.link.label} <span aria-hidden="true">→</span></a>{/if}
+						{#if m.by === 'IA' && m.link}<a class="rv-pill" href={m.link.href}>{m.link.label} <span aria-hidden="true">→</span></a>{/if}
 					</li>
 				{/each}
 			</ol>
@@ -115,7 +115,8 @@
 
 <style>
 	p { margin: 0; }
-	.log { height: clamp(380px, calc(100svh - 330px), 560px); overflow-y: auto; padding: 24px clamp(14px, 2.4vw, 32px); }
+	/* le bouton sous le chat doit rester visible dès l'arrivée */
+	.log { box-sizing: border-box; height: clamp(320px, calc(100svh - 352px), 608px); overflow-y: auto; padding: 24px clamp(14px, 2.4vw, 32px); }
 	.log:focus-visible { outline: 2px solid var(--rv-turq-ink); outline-offset: -4px; }
 	ol { display: flex; flex-direction: column; gap: 18px; margin: 0; padding: 0; list-style: none; }
 	li { display: flex; flex-direction: column; gap: 8px; max-width: min(85%, 34em); animation: show .35s ease both; }
@@ -140,8 +141,9 @@
 
 	@keyframes show { from { opacity: 0; transform: translateY(8px); } }
 	@keyframes beat { 50% { opacity: .25; } }
+	@media (max-width: 1023px) { .log { height: clamp(300px, calc(100svh - 520px), 608px); } }
 	@media (max-width: 760px) {
-		.log { height: clamp(320px, 41svh, 480px); }
+		.log { height: clamp(210px, calc(100svh - 440px), 528px); padding-block: 14px; }
 		li { max-width: 92%; }
 		li p { font-size: 16px; }
 	}
