@@ -98,7 +98,7 @@
 						{#if m.by === 'moi'}<span class="move">{m.move}</span>{/if}
 						<p><span class="rv-sr">{m.by === 'moi' ? t.me : t.ai} : </span>{m.text}</p>
 						{#if m.by === 'IA' && m.proof}<span class="proof"><span aria-hidden="true">✓</span> {m.proof}</span>{/if}
-						{#if m.by === 'IA' && m.link}<a class="rv-pill" href={m.link.href}>{m.link.label} <span aria-hidden="true">→</span></a>{/if}
+						{#if m.by === 'IA' && m.link}<a class="rv-pill gel" href={m.link.href}>{m.link.label} <span aria-hidden="true">→</span></a>{/if}
 					</li>
 				{/each}
 			</ol>
@@ -113,11 +113,11 @@
 <style>
 	p { margin: 0; }
 	.chat { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-	.log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 24px max(14px, calc((100% - 820px) / 2)); }
+	.log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px; }
 	.log:focus-visible { outline: 2px solid var(--rv-turq-ink); outline-offset: -4px; }
 	ol { display: flex; flex-direction: column; gap: 18px; margin: 0; padding: 0; list-style: none; }
-	li { display: flex; flex-direction: column; gap: 8px; max-width: min(85%, 34em); animation: show .35s ease both; }
-	li p { padding: 12px 16px; border: var(--rv-line-w) solid var(--rv-line); border-radius: 18px; font-size: 17px; line-height: 1.45; text-wrap: pretty; }
+	li { display: flex; flex-direction: column; gap: 8px; max-width: 90%; animation: show .35s ease both; }
+	li p { padding: 12px 16px; border: var(--rv-line-w) solid var(--rv-line); border-radius: 18px; font-size: 16px; line-height: 1.45; text-wrap: pretty; }
 	.me { align-self: flex-end; align-items: flex-end; }
 	.me p { border-color: var(--rv-ink); border-bottom-right-radius: 4px; background: var(--rv-turq); color: var(--rv-on-accent); }
 	.ai { align-self: flex-start; align-items: flex-start; }
@@ -130,7 +130,7 @@
 	.dots i:nth-child(2) { animation-delay: .15s; }
 	.dots i:nth-child(3) { animation-delay: .3s; }
 
-	.bar { display: flex; align-items: center; gap: 12px; padding: 12px max(14px, calc((100% - 820px) / 2)); border-top: var(--rv-line-w) solid var(--rv-line); }
+	.bar { display: flex; align-items: center; gap: 12px; padding: 12px; border-top: var(--rv-line-w) solid var(--rv-line); }
 	.field { flex: 1; min-width: 0; box-sizing: border-box; height: 44px; padding: 10px 14px; overflow: hidden; white-space: nowrap; border-radius: var(--rv-radius-md); background: var(--rv-bg); color: var(--rv-muted); font-size: 16px; line-height: 1.5; }
 	.field.on { color: var(--rv-ink); }
 	.caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 2px; vertical-align: -.2em; background: var(--rv-ink); }
@@ -138,10 +138,5 @@
 
 	@keyframes show { from { opacity: 0; transform: translateY(8px); } }
 	@keyframes beat { 50% { opacity: .25; } }
-	@media (max-width: 760px) {
-		.log { padding-block: 16px; }
-		li { max-width: 92%; }
-		li p { font-size: 16px; }
-	}
 	@media (prefers-reduced-motion: reduce) { li, .dots i { animation: none; } }
 </style>

@@ -24,7 +24,7 @@ Visiteur ──HTTPS──▶ VPS (reverse proxy, TLS)
 | Hero | Nom, intitulé, phrase d'accroche, statut de disponibilité, avatar pixel | Svelte |
 | Chiffres GitHub | PR fusionnées, commits sur 30 jours, dernière mise en ligne | Svelte + `/api/github` |
 | Schéma pipeline | Vulgarisation du CI/CD du stage (ADR-005) | SVG inline + Svelte |
-| Atelier IA (`/projets/ia`) | Un vrai échange rejoué en chat, plein écran puis réduit en bulle (PF-43, PF-45), quatre problèmes et leurs outils, chiffres GitHub | Svelte |
+| Atelier IA (`/projets/ia`) | Un vrai échange rejoué en chat, dans une petite fenêtre au-dessus d’une bulle (PF-43 à PF-46), quatre problèmes et leurs outils, chiffres GitHub | Svelte |
 | Projets | Fiches SongSurf (teaser vidéo), rev0auth, infra, Kata.io (lien vers le jeu), + petits projets | Svelte |
 | Parcours | Timeline cuisine → Revoli → 42 → stage DevOps | Svelte |
 | Contact | Bouton « M’écrire » (mailto) + liens | Svelte |
