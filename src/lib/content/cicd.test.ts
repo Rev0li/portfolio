@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cicdPage, doors, layers, steps, term } from './cicd';
+import { cicdPage, doors, guide, layers, steps, term } from './cicd';
 
 // Les positions des portes (nombres) sont exclues : en JSON, « "x":75 » ressemblerait à un port.
 const all = JSON.stringify([cicdPage, steps, layers, doors.map((d) => d.name), term]);
@@ -12,6 +12,10 @@ describe('contenu de la page CI/CD', () => {
 	});
 	it('ne dit rien qui permette de recouper l’entreprise', () => {
 		expect(all).not.toMatch(/vote|scrutin|élect|banc|banque|lyon|part-dieu|binôme/i);
+	});
+	it('le guide mène au GitBook public, jamais au dépôt', () => {
+		for (const { href } of [guide, ...guide.chapters]) expect(href).toMatch(/^https:\/\/rev0li-co\.gitbook\.io\//);
+		expect(JSON.stringify(guide)).not.toMatch(/github/i);
 	});
 	it('a 7 étapes, chacune avec un point sécurité', () => {
 		expect(steps).toHaveLength(7);

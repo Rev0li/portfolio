@@ -9,7 +9,7 @@ const routeExists = (href: string) => existsSync(`src/routes${href.split('#')[0]
 describe('pages projet', () => {
 	it('chaque lien interne vers un projet ouvre une vraie page', () => {
 		const hrefs = [projects.bonus.href, ...projects.items.flatMap((p) => [p.href, ...(p.parts ?? []).map((x) => x.href)])];
-		for (const href of [...hrefs, ...pages.map((p) => p.href)]) expect(routeExists(href), href).toBe(true);
+		for (const href of [...hrefs, ...pages.map((p) => p.href)].filter((h) => h.startsWith('/'))) expect(routeExists(href), href).toBe(true);
 	});
 	it('une page ne se propose pas elle-même', () => {
 		expect(otherPages('/projets/infra').map((p) => p.name)).toEqual(['Pipeline CI/CD', 'Atelier IA', 'Kata.io']);
