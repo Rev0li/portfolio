@@ -8,12 +8,21 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// Écrit ici et pas dans demos/ : svelte-check chargerait ce fichier, sans ses dépendances
+// Écrits ici et pas dans demos/ : svelte-check chargerait ces fichiers, sans leurs dépendances
 const SVELTE_CONFIG = `import adapter from '@sveltejs/adapter-static';
 export default {
 	compilerOptions: { runes: ({ filename }) => (filename.includes('node_modules') ? undefined : true) },
 	kit: { adapter: adapter({ fallback: 'index.html' }), paths: { base: '/demo/rev0auth', relative: false } }
 };
+`;
+
+const VITE_CONFIG = `import adapter from '@sveltejs/adapter-static';
+import { sveltekit } from '@sveltejs/kit/vite';
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+	plugins: [sveltekit({ adapter: adapter({ fallback: 'index.html' }), paths: { base: '/demo/songsurf', relative: false } })]
+});
 `;
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -99,6 +108,7 @@ async function build(name) {
 		cpSync(join(here, 'shared'), join(src, 'src/demo'), { recursive: true });
 		cpSync(join(here, name), src, { recursive: true });
 		if (name === 'rev0auth') writeFileSync(join(src, 'svelte.config.js'), SVELTE_CONFIG);
+		else writeFileSync(join(src, 'vite.config.js'), VITE_CONFIG);
 		writeFileSync(join(src, 'src/demo/base.js'), `export const base = '${base}';\n`);
 		await run(src, 'npx', 'vite', 'build');
 

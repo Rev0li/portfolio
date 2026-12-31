@@ -3,7 +3,7 @@
 import { redirect } from '@sveltejs/kit';
 import { base } from './base.js';
 import { savedFilename, saveAvatar } from './avatar.js';
-import { wait } from './boot.js';
+import { quest, wait } from './boot.js';
 
 const now = () => Math.floor(Date.now() / 1000);
 const MIN = 60, HOUR = 3600, DAY = 86400;
@@ -87,7 +87,7 @@ const no = (message, status = 400) => [status, { ok: false, message }];
 
 const ROUTES = [
 	['POST', /^\/auth\/password-check$/, (_, b) => [b.pseudo, b.password].every((v) => v === WORD)
-		? ok({ pseudo: WORD })
+		? (quest('quest-login'), ok({ pseudo: WORD }))
 		: no('Mot de passe incorrect. Dans la démo : demo / demo.', 200)],
 	['POST', /^\/auth\/logout$/, () => { sessionStorage.removeItem(KEY); return ok(); }],
 	['POST', /^\/auth\/ping$/, () => ok()],
@@ -97,6 +97,7 @@ const ROUTES = [
 		if (title.length < 2) return no('Écris au moins 2 caractères.');
 		if (requests.some((r) => !r.done && r.title.toLowerCase() === title.toLowerCase())) return no('Déjà demandé.', 409);
 		requests = [{ id: nextId++, title, author: 'demo', createdAt: now(), done: false }, ...requests];
+		quest('quest-request');
 		return ok();
 	}],
 	['DELETE', /^\/members\/requests\/(\d+)$/, ([id]) => { requests = requests.filter((r) => r.id !== Number(id)); return ok(); }],
@@ -107,7 +108,7 @@ const ROUTES = [
 	['POST', /^\/members\/avatar$/, (_, b) => { saveAvatar(b.seed, b.options.backgroundColor); return ok(); }],
 
 	['POST', /^\/japprends\/passkey\/(auth|signin)-options$/, () => ok({ options: {} })],
-	['POST', /^\/japprends\/passkey\/(auth|signin)-verify$/, () => { sessionStorage.setItem(KEY, '1'); note('admin_login'); return ok(); }],
+	['POST', /^\/japprends\/passkey\/(auth|signin)-verify$/, () => { sessionStorage.setItem(KEY, '1'); note('admin_login'); quest('quest-console'); return ok(); }],
 	['POST', /^\/japprends\/passkey\/register-options$/, () => ok({ options: {} })],
 	['POST', /^\/japprends\/passkey\/register-verify$/, (_, b) => {
 		const name = b.name?.trim() || 'Clé de sécurité';

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import InfraPlan from '$lib/components/InfraPlan.svelte';
 	import InfraScene from '$lib/components/InfraScene.svelte';
+	import InfraTry from '$lib/components/InfraTry.svelte';
 	import ThemeToggle from '$lib/components/ThemeToggle.svelte';
 	import { otherPages } from '$lib/content/demos';
 	import { infraPage as t } from '$lib/content/infra';
@@ -31,6 +32,8 @@
 	</div>
 
 	{#if face === 'demo'}<InfraScene />{:else}<InfraPlan />{/if}
+
+	<InfraTry />
 
 	<footer class="foot">
 		<p>{t.end.question}</p>
