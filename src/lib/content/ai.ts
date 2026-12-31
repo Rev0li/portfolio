@@ -31,8 +31,7 @@ export const chat = {
 	placeholder: 'Je dicte…',
 	all: 'Tout afficher',
 	replay: 'Rejouer',
-	next: 'Voir mes outils',
-	reduce: 'Réduire',
+	close: 'Fermer la discussion',
 	reopen: 'Revoir l’échange',
 	unread: ['nouveau message', 'nouveaux messages'],
 	messages: [
