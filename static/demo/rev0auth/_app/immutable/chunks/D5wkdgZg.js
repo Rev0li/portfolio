@@ -1,0 +1,1 @@
+import{t as e}from"./DDFQ_g9E.js";import{c as t}from"./BpLwnvEl.js";var n={get url(){return t(e.url)},get state(){return e.state},get data(){return e.data},get params(){return e.params},get status(){return e.status},get error(){return e.error}};export{n as t};
