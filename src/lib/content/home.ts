@@ -149,24 +149,6 @@ export const projects = {
 	next: { question: 'Et d’où je viens ?', label: '[ 02 ] Mon parcours' }
 } as const;
 
-/** Une vraie demande, du début à la fin : l'espacement de l'accueil (PF-35 et PF-36). */
-export type Step = { name: string; by: 'moi' | 'IA'; text: string; note: string; links?: { label: string; href: string }[] };
-
-export const method = {
-	window: 'demande.app',
-	steps: [
-		{ name: 'Je demande', by: 'moi', text: '« Sur PC, l’espacement n’est pas tout à fait bien fait. »', note: 'Dictée à voix haute, avec une capture d’écran.' },
-		{ name: 'L’IA propose', by: 'IA', text: 'Titre et photo à l’échelle de l’écran, quatre logos au lieu de huit.', note: 'Elle explique la cause avant de corriger : des tailles bloquées, quel que soit l’écran.' },
-		{ name: 'Je tranche', by: 'moi', text: '« Dans l’ordre : Kubernetes, Claude, Vault, Docker. »', note: 'Et le fond noir de Vault disparaît.' },
-		{ name: 'On vérifie', by: 'IA', text: '45 tests et huit tailles d’écran.', note: 'Si un contrôle échoue, rien ne part en ligne.' },
-		{ name: 'En ligne', by: 'moi', text: 'C’est l’accueil que vous venez de voir.', note: 'Le code est public, chaque changement aussi.', links: [
-			{ label: 'L’espacement', href: 'https://github.com/Rev0li/portfolio/pull/67' },
-			{ label: 'Les logos', href: 'https://github.com/Rev0li/portfolio/pull/69' }
-		] }
-	] satisfies Step[] as readonly Step[],
-	next: { question: 'Et d’où je viens ?', label: '[ 03 ] Mon parcours' }
-} as const;
-
 export const contact = {
 	number: '[ 03 ]',
 	title: 'On en parle ?',
