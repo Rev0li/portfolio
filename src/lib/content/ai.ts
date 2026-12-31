@@ -21,10 +21,14 @@ export type Message =
 	| { by: 'moi'; /** ce que je fais à ce moment-là */ move: string; text: string }
 	| { by: 'IA'; /** affiché pendant qu'elle travaille */ work: string; text: string; proof?: string; link?: { label: string; href: string } };
 
+const result = { label: 'Essayer le résultat', href: '/projets/infra#essayer' };
+
 /** Un vrai échange, raccourci : les démos de la page Infra (PF-41 et PF-42). */
 export const chat = {
 	title: 'Comment j’avance avec l’IA',
 	line: 'Un vrai échange, raccourci.',
+	/** visible sans attendre la fin de la discussion */
+	result,
 	label: 'Échange entre Oliver et l’IA',
 	me: 'Oliver',
 	ai: 'L’IA',
@@ -44,6 +48,6 @@ export const chat = {
 		{ by: 'moi', move: 'Je doute, je fais vérifier', text: 'J’ai reçu un message de GitGuardian sur le portfolio. Vérifie.' },
 		{ by: 'IA', work: 'Analyse tout l’historique du code', text: 'Fausse alerte : il prend « Mot de passe réinitialisé », un texte de l’interface, pour un vrai mot de passe.', proof: 'Aucun secret trouvé' },
 		{ by: 'moi', move: 'Je tranche', text: 'Oui, vas-y.' },
-		{ by: 'IA', work: 'Met en ligne', text: 'C’est en ligne. À vous de jouer.', link: { label: 'Essayer le résultat', href: '/projets/infra#essayer' } }
+		{ by: 'IA', work: 'Met en ligne', text: 'C’est en ligne. À vous de jouer.', link: result }
 	] satisfies Message[] as readonly Message[]
 } as const;

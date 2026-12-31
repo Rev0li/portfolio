@@ -5,6 +5,7 @@ export const infraPage = {
 	line: 'Suivez une requête, du navigateur jusqu’à la maison.',
 	back: 'Tous les projets',
 	contact: 'Contact',
+	try: 'Essayer la démo',
 	faces: { label: 'Vue affichée', demo: 'Balade', sheet: 'Fiche' },
 	scene: {
 		label: 'Plan de l’infrastructure',
