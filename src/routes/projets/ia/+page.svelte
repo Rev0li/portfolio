@@ -27,10 +27,13 @@
 			<h2 id="h-echange">{chat.title}</h2>
 			<p>{chat.line}</p>
 		</div>
-		<Chat />
+		<div class="side">
+			<Chat />
+			<a class="rv-pill gel" href="#outils">{chat.next} <span class="rv-bob" aria-hidden="true">↓</span></a>
+		</div>
 	</section>
 
-	<section aria-labelledby="h-outils">
+	<section id="outils" aria-labelledby="h-outils">
 		<h2 id="h-outils">{t.tools.title}</h2>
 		<ul>
 			{#each t.tools.items as { problem, name, solution, link } (name)}
@@ -68,6 +71,9 @@
 	section { padding: 24px var(--rv-gutter) 64px; }
 	h2 { margin: 0 0 20px; font-size: 24px; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
 	.talk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 20px clamp(24px, 4vw, 64px); align-items: start; }
+	.side { display: flex; flex-direction: column; align-items: center; gap: 20px; min-width: 0; }
+	.side > :global(.chat) { width: 100%; }
+	#outils { scroll-margin-top: 57px; }
 	.talk h2 { margin-bottom: 10px; font-size: 32px; text-wrap: balance; }
 	.talk p { font-size: 17px; }
 	ul { margin: 0; padding: 0; list-style: none; border-bottom: var(--rv-line-w) solid var(--rv-line); }
@@ -83,6 +89,10 @@
 	@media (max-width: 1023px) { .talk { grid-template-columns: minmax(0, 1fr); } h1 { font-size: var(--rv-text-h2); } nav { margin-left: 0; } }
 	@media (max-width: 760px) {
 		section { padding: 16px var(--rv-gutter) 40px; }
+		.head { padding-block: 16px 8px; }
+		.talk { gap: 14px; }
+		.talk h2 { margin-bottom: 4px; font-size: 24px; }
+		.side { gap: 16px; }
 		li { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 24px 0; }
 		.problem, h3 { font-size: 22px; }
 	}
