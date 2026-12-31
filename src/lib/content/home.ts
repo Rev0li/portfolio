@@ -1,3 +1,5 @@
+import { guide } from './cicd';
+
 /**
  * Textes de la page d'accueil (FR). Aucun texte en dur dans les composants :
  * ce fichier passera dans les messages Paraglide avec PF-06.
@@ -134,7 +136,7 @@ export const projects = {
 	partsLabel: 'À voir aussi',
 	items: [
 		{ n: '01', preview: 'infra', name: 'Ma plateforme', app: 'plateforme.app', kind: 'Projet perso · en service', problem: 'Ouvrir mes services au monde, sans ouvrir ma maison.', solution: 'Une seule entrée publique, une seule connexion, et un tunnel chiffré jusqu’à la maison. Ce site passe par là.', href: '/projets/infra#essayer', cta: 'Essayer la démo', parts: [{ label: 'Suivre une demande', href: '/projets/infra' }] },
-		{ n: '02', preview: 'cicd', name: 'Pipeline CI/CD', app: 'pipeline.app', kind: 'Projet pro · en entreprise', problem: 'Livrer une appli métier critique, sans mise en prod à la main.', solution: 'Un pipeline de sept étapes, de Git à Kubernetes. Les secrets restent dans Vault, jamais dans le code.', href: '/projets/cicd', cta: 'Voir le cas d’étude' },
+		{ n: '02', preview: 'cicd', name: 'Pipeline CI/CD', app: 'pipeline.app', kind: 'Projet pro · en entreprise', problem: 'Livrer une appli métier critique, sans mise en prod à la main.', solution: 'Un pipeline de sept étapes, de Git à Kubernetes. Les secrets restent dans Vault, jamais dans le code.', href: '/projets/cicd', cta: 'Voir le cas d’étude', parts: [{ label: 'Lire le guide ↗', href: guide.href }] },
 		{ n: '03', preview: 'ai', name: 'Atelier IA', app: 'atelier.app', kind: 'Au quotidien', problem: 'Aller vite avec l’IA, sans perdre la main.', solution: 'Je parle, elle propose, je tranche. Mes outils gardent la mémoire et posent les limites.', href: '/projets/ia', cta: 'Visiter l’atelier' }
 	] satisfies Project[] as readonly Project[],
 	bonus: { text: 'Et pour le plaisir, un jeu de kung-fu :', label: 'Kata.io', href: '/projets/kata' },

@@ -3,7 +3,7 @@
 	import CicdVault from '$lib/components/CicdVault.svelte';
 	import ThemeToggle from '$lib/components/ThemeToggle.svelte';
 	import { otherPages } from '$lib/content/demos';
-	import { cicdPage as t } from '$lib/content/cicd';
+	import { cicdPage as t, guide } from '$lib/content/cicd';
 	import Seo from '$lib/components/Seo.svelte';
 </script>
 
@@ -40,13 +40,26 @@
 		<CicdVault />
 	</section>
 
+	<section id="guide" class="sec" aria-labelledby="h-guide">
+		<div class="sh"><span class="rv-label rv-muted">{guide.n}</span><h2 id="h-guide">{guide.title}</h2></div>
+		<div class="guide">
+			<div class="gtxt">
+				<p>{guide.text}</p>
+				<a class="rv-pill gel" href={guide.href}>{guide.cta} <span aria-hidden="true">↗</span></a>
+			</div>
+			<ul class="chapters" aria-label={guide.chaptersLabel}>
+				{#each guide.chapters as { label, href } (href)}<li><a {href}>{label} <span aria-hidden="true">↗</span></a></li>{/each}
+			</ul>
+		</div>
+	</section>
+
 	<footer class="foot">
 		<p>{t.end.question}</p>
 		<nav class="others" aria-label={t.end.others}>
 			<span class="rv-label rv-muted">{t.end.others}</span>
 			{#each otherPages('/projets/cicd') as { name, href } (href)}<a {href}>{name}</a>{/each}
 		</nav>
-		<a class="rv-pill gel" href="/#contact">{t.end.cta} <span aria-hidden="true">→</span></a>
+		<a class="rv-pill" href="/#contact">{t.end.cta} <span aria-hidden="true">→</span></a>
 	</footer>
 </main>
 
@@ -70,6 +83,15 @@
 	.sh { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; }
 	.sh .rv-label { white-space: nowrap; }
 	h2 { margin: 0; font-size: 24px; line-height: 1.05; letter-spacing: -.02em; font-weight: 800; }
+	.guide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 56px; align-items: center; }
+	.gtxt { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+	.gtxt p { margin: 0; max-width: 32em; font-size: 19px; line-height: 1.4; text-wrap: pretty; }
+	.chapters { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--rv-line); }
+	.chapters a {
+		display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; border-top: 1px solid var(--rv-line);
+		text-decoration: none; font-size: 17px; font-weight: 600; transition: color .2s ease;
+	}
+	.chapters a:hover { color: var(--rv-turq-ink); }
 	.foot { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin: 0 var(--rv-gutter); padding: 24px 0 40px; border-top: 1px solid var(--rv-line); }
 	.foot p { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
 	.others { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -86,5 +108,6 @@
 		.meta div + div { border-top: 1px solid var(--rv-line); }
 		.sec { padding-bottom: 40px; }
 		.vault { padding-top: 24px; }
+		.guide { grid-template-columns: minmax(0, 1fr); }
 	}
 </style>

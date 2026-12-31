@@ -41,6 +41,22 @@ export const cicdPage = {
 	end: { question: 'Envie d’en parler ?', others: 'Autres projets', cta: 'Me contacter' }
 } as const;
 
+/** Le guide public (GitBook). */
+const guideUrl = 'https://rev0li-co.gitbook.io/rev0li_co-docs';
+export const guide = {
+	n: '[ 03 ]',
+	title: 'Le guide, pour construire la vôtre',
+	text: 'J’écris tout ce que j’ai appris dans un guide public, étape par étape. Il est en cours d’écriture.',
+	cta: 'Lire le guide',
+	href: guideUrl,
+	chaptersLabel: 'Quelques chapitres',
+	chapters: [
+		{ label: 'Comprendre GitOps et Argo CD', href: `${guideUrl}/1.-comprendre/gitops-argocd-promotions` },
+		{ label: 'Protéger les secrets', href: `${guideUrl}/1.-comprendre/identites-et-secrets` },
+		{ label: 'Utiliser Helm', href: `${guideUrl}/2.-installer-et-exploiter/utiliser-helm` }
+	]
+} as const;
+
 export type Step = { label: string; sub: string; title: string; text: string; sec: string };
 
 export const steps: readonly Step[] = [
