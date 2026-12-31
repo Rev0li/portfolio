@@ -22,13 +22,13 @@ let users = [
 ];
 let invites = [{ id: 1, code: 'demo-invitation', note: 'Alex', expiresAt: start + 5 * DAY }];
 let requests = [
-	{ id: 3, title: 'Le Voyage dans la Lune', author: 'noor', createdAt: start - 6 * HOUR, done: false },
+	{ id: 3, title: 'Un agenda partagé pour l’asso', author: 'noor', createdAt: start - 6 * HOUR, done: false },
 	{ id: 2, title: 'Un coup de main pour mon imprimante', author: 'demo', createdAt: start - 2 * DAY, done: false },
-	{ id: 1, title: 'Nosferatu (1922)', author: 'sacha', createdAt: start - 9 * DAY, done: true }
+	{ id: 1, title: 'Un espace pour nos photos', author: 'sacha', createdAt: start - 9 * DAY, done: true }
 ];
 let keys = [{ id: 1, name: 'Clé de démo', createdAt: new Date((start - 300 * DAY) * 1000).toISOString(), lastUsedAt: new Date((start - DAY) * 1000).toISOString() }];
 let audit = [
-	{ id: 3, action: 'complete_request', actorPseudo: 'demo', target: 'Nosferatu (1922)', detail: '', createdAt: start - 8 * DAY },
+	{ id: 3, action: 'complete_request', actorPseudo: 'demo', target: 'Un espace pour nos photos', detail: '', createdAt: start - 8 * DAY },
 	{ id: 2, action: 'update_user', actorPseudo: 'demo', target: 'camille', detail: '{"role":"mod"}', createdAt: start - 30 * DAY },
 	{ id: 1, action: 'admin_passkey_registered', actorPseudo: 'demo', target: 'Clé de démo', detail: '', createdAt: start - 300 * DAY }
 ];
