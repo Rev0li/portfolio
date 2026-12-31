@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Oliver Kientzler, Ingénieur DevOps & IA</title>
+<style>
+	@font-face { font-family: SG; font-weight: 400; src: url(../node_modules/@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-400-normal.woff2); }
+	@font-face { font-family: SG; font-weight: 600; src: url(../node_modules/@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-600-normal.woff2); }
+	@page { size: A4; margin: 12mm 15mm; }
+	* { box-sizing: border-box; }
+	body { margin: 0; font: 400 9.4pt/1.42 SG, sans-serif; color: #17191a; }
+	a { color: inherit; text-decoration-color: #00a79e; text-underline-offset: 2px; }
+	b, h1, h2, h3 { font-weight: 600; }
+	h1 { margin: 0; font-size: 23pt; line-height: 1.1; letter-spacing: -.03em; }
+	.job { margin: 1mm 0 0; font-size: 13pt; font-weight: 600; color: #007a74; }
+	.seek { margin: .6mm 0 0; font-size: 10.5pt; font-weight: 600; }
+	.links { margin: 1.4mm 0 0; color: #4a5052; }
+	h2 { margin: 4mm 0 1.8mm; padding-bottom: .8mm; border-bottom: .3mm solid #17191a; font-size: 10.5pt; }
+	h3 { margin: 0; font-size: 10pt; }
+	.row { display: flex; justify-content: space-between; gap: 6mm; }
+	.row span { color: #4a5052; white-space: nowrap; }
+	.sub { margin: 0; color: #4a5052; }
+	p { margin: 0; }
+	ul { margin: .8mm 0 2.2mm; padding-left: 4mm; }
+	li { margin-bottom: .5mm; }
+	li::marker { color: #00a79e; }
+	dl { display: grid; grid-template-columns: 38mm 1fr; gap: .6mm 0; margin: 0; }
+	dt { font-weight: 600; }
+	dd { margin: 0; }
+	section { break-inside: avoid; }
+</style>
+</head>
+<body>
+<header>
+	<h1>Oliver Kientzler</h1>
+	<p class="job">Ingénieur DevOps & IA</p>
+	<p class="seek">Je cherche un CDI ou un CDD à Lyon, dès mars 2027.</p>
+	<p class="links">Lyon, permis B · <a href="mailto:chester.snyder143@anonaddy.me">chester.snyder143@anonaddy.me</a> · <a href="https://portfolio.rev0li.duckdns.org">portfolio.rev0li.duckdns.org</a> · <a href="https://github.com/Rev0li">GitHub</a> · <a href="https://www.linkedin.com/in/oliver-kientzler-48088020a/">LinkedIn</a></p>
+</header>
+<section>
+	<h2>Profil</h2>
+	<p>Dix ans de cuisine, jusqu’à chef, puis l’École 42 et un stage DevOps et full stack. Je construis avec l’IA comme outil de travail, et je sais déployer ce que je code. Je commence par comprendre le besoin, je cherche la solution simple, et j’explique mes choix.</p>
+</section>
+<section>
+	<h2>Compétences</h2>
+	<dl>
+		<dt>DevOps</dt><dd>Kubernetes (K3s), Helm, Argo CD, Jenkins, Docker, Terraform, Ansible, GitHub Actions</dd>
+		<dt>Sécurité, supervision</dt><dd>HashiCorp Vault, Prometheus, Grafana</dd>
+		<dt>Systèmes, réseau</dt><dd>Linux (SUSE SLES 15, Fedora), Caddy, Nginx, Tailscale</dd>
+		<dt>Développement</dt><dd>Python, TypeScript, Java Spring Boot, Angular, SvelteKit, PostgreSQL</dd>
+		<dt>IA</dt><dd>Claude Code et GitHub Copilot au quotidien, intégration de LLM dans une application</dd>
+	</dl>
+</section>
+<section>
+	<h2>Expérience</h2>
+	<div class="row"><h3>Stage DevOps et full stack</h3><span>Septembre 2026 à mars 2027</span></div>
+	<p class="sub">Éditeur de logiciels, applications métier critiques, Lyon</p>
+	<ul>
+		<li><b>Chaîne CI/CD en production</b>, montée de zéro sur 6 machines virtuelles, en réseau d’entreprise restreint : Jenkins, Nexus, K3s, et déploiement GitOps avec Argo CD.</li>
+		<li><b>Secrets</b> gérés dans HashiCorp Vault, avec un outil en ligne de commande écrit pour les développeurs.</li>
+		<li><b>Supervision</b> avec Prometheus et Grafana, installée en GitOps pour faciliter les mises à jour (en cours de finition).</li>
+		<li><b>Refonte du front</b> : une librairie Angular partagée par 4 applications, de 70 composants à 40 et d’environ 50 couleurs à 30.</li>
+		<li><b>Nouvelles fonctionnalités</b> en Angular et Spring Boot : tableau de bord, import de fichiers Excel.</li>
+	</ul>
+	<div class="row"><h3>Entrepreneur</h3><span>2020 à 2024</span></div>
+	<p class="sub">Activité indépendante, Lyon</p>
+	<ul>
+		<li>Boutique en ligne créée seul de zéro, production vidéo, puis sites web et petits outils.</li>
+	</ul>
+	<div class="row"><h3>Cuisinier, jusqu’à chef de cuisine</h3><span>2011 à 2022, puis Montréal en 2023</span></div>
+	<p class="sub">Restauration traditionnelle et gastronomique, dont une auberge étoilée et le Parlement européen à Strasbourg</p>
+	<ul>
+		<li>Chef de cuisine pendant 2 ans : menus, coûts, achats, stocks, et une équipe de 2 à 4 personnes.</li>
+	</ul>
+</section>
+<section>
+	<h2>Projets</h2>
+	<ul>
+		<li><b>Plateforme self-host</b> : NAS et VPS reliés par Tailscale, une seule entrée publique (Caddy) et une seule connexion pour tous mes services. Démo guidée sur mon portfolio.</li>
+		<li><b>JobHunt</b> : collecte d’offres d’emploi par API officielles, notation et lettres par LLM avec validation humaine. FastAPI, PostgreSQL, Docker, CI et sauvegardes testées.</li>
+		<li><b>SongSurf</b> : gestionnaire de bibliothèque musicale, avec tri des métadonnées et édition des albums. Python, SvelteKit.</li>
+		<li><b>Transcendence</b> (42) : jeu multijoueur en temps réel. Tech lead et product manager d’une équipe de 5.</li>
+		<li><b>Guide CI/CD et K3s</b> : ce que j’ai appris, écrit étape par étape, <a href="https://rev0li-co.gitbook.io/rev0li_co-docs">en accès public</a>.</li>
+	</ul>
+</section>
+<section>
+	<h2>Formation et langues</h2>
+	<ul>
+		<li><b>École 42 Lyon</b>, depuis novembre 2024 : tronc commun terminé en juin 2026, puis parcours Software Architect.</li>
+		<li><b>Alyra</b>, développeur blockchain, et <b>OpenClassrooms</b>, développement web, 2023. CAP et BP de cuisine.</li>
+		<li><b>Français</b> natif. <b>Anglais</b> : à l’aise pour expliquer des idées techniques.</li>
+	</ul>
+</section>
+</body>
+</html>
