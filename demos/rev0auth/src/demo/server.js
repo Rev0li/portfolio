@@ -108,7 +108,7 @@ const ROUTES = [
 	['POST', /^\/members\/avatar$/, (_, b) => { saveAvatar(b.seed, b.options.backgroundColor); return ok(); }],
 
 	['POST', /^\/japprends\/passkey\/(auth|signin)-options$/, () => ok({ options: {} })],
-	['POST', /^\/japprends\/passkey\/(auth|signin)-verify$/, () => { sessionStorage.setItem(KEY, '1'); note('admin_login'); quest('quest-console'); return ok(); }],
+	['POST', /^\/japprends\/passkey\/(auth|signin)-verify$/, () => { sessionStorage.setItem(KEY, '1'); note('admin_login'); return ok(); }],
 	['POST', /^\/japprends\/passkey\/register-options$/, () => ok({ options: {} })],
 	['POST', /^\/japprends\/passkey\/register-verify$/, (_, b) => {
 		const name = b.name?.trim() || 'Clé de sécurité';
